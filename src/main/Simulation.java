@@ -57,6 +57,11 @@ public class Simulation {
         this.notify();
     }
 
+    public synchronized void startEndlessSimulation() {
+        isEndlessLoop = true;
+        this.notify();
+    }
+
     public void startSimulation() {
         executeInitActions();
         int turnsAmount = 0;
@@ -67,11 +72,11 @@ public class Simulation {
                     return;
                 }
                 synchronized (this) {
-                    while (!isNextTurn) {
+                    while (!isNextTurn && !isEndlessLoop) {
                         this.wait();
                     }
                 }
-                
+
                 if (GameMapUtils.isLessMinAmountGrass(gameMap)) {
                     Action addGrass = new PlaceGrassAction();
                     addGrass.execute(gameMap, entityFactory);
