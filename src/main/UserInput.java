@@ -35,23 +35,23 @@ public class UserInput {
 
             }
             if (command.equalsIgnoreCase("P")) {
-                gameController.setPaused(true);
+
 
             }
 
             if (command.equalsIgnoreCase("N")) {
 
-                gameController.setNextTurn(true);
+
 
             }
             if (command.equalsIgnoreCase("S")) {
 
-                gameController.setStartSimulation(true);
+
 
 
             }
             if (command.equalsIgnoreCase("Q")) {
-                gameController.setQuit(true);
+
                 isWorking = false;
             }
             if (!command.equalsIgnoreCase("p") && !command.equalsIgnoreCase("n") && !command.equalsIgnoreCase("s") && !command.equalsIgnoreCase("q")) {
