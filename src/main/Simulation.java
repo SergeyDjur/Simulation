@@ -21,6 +21,7 @@ public class Simulation {
     private final GameMapConsoleRenderer gameMapConsoleRenderer;
     private  volatile boolean isNextTurn = false;
     private volatile  boolean isPaused = false;
+    private volatile  boolean isEndlessLoop = false;
 
     public Simulation(GameMapFactory gameMapFactory, GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
         this.gameMapFactory = gameMapFactory;
