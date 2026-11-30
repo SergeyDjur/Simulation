@@ -45,8 +45,7 @@ public class UserInput {
 
             }
             if (command.equalsIgnoreCase("S")) {
-
-
+                gameController.startEndlessSimulation();
             }
             if (command.equalsIgnoreCase("Q")) {
 
