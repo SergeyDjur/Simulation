@@ -12,5 +12,8 @@ public class GameController {
     public void makeNextTurn() {
         simulation.makeNextTurn();
     }
-    
+    public void startEndlessSimulation() {
+        simulation.startEndlessSimulation();
+    }
+
 }
