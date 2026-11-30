@@ -11,6 +11,7 @@ import main.utils.GameMapUtils;
 
 import java.util.List;
 
+
 public class Simulation {
     private final GameMapFactory gameMapFactory;
 
@@ -18,17 +19,15 @@ public class Simulation {
     private final EntityFactory entityFactory;
     private final EntityRenderer entityRenderer;
     private final GameMapConsoleRenderer gameMapConsoleRenderer;
-    private final GameController gameController;
 
-
-    public Simulation(GameMapFactory gameMapFactory, GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer, GameController gameController) {
+    public Simulation(GameMapFactory gameMapFactory, GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
         this.gameMapFactory = gameMapFactory;
 
         this.gameMap = gameMap;
         this.entityFactory = entityFactory;
         this.entityRenderer = entityRenderer;
         this.gameMapConsoleRenderer = gameMapConsoleRenderer;
-        this.gameController = gameController;
+
     }
 
     List<Action> initActions = List.of(new PlaceRabbitsAction(), new PlaceGrassAction(), new PlaceFoxesAction(), new PlaceRocksAction(), new PlaceTreesAction());
@@ -49,39 +48,27 @@ public class Simulation {
     }
 
     public void startSimulation() {
-
         executeInitActions();
         int turnsAmount = 0;
 
         try {
             while (true) {
-                boolean isStopped = gameController.getIsPaused();
-                boolean isEndlessLoop = gameController.getIsStartSimulation();
-                boolean isNextTurn = gameController.getIsNextTurn();
-                boolean isQuit = gameController.getIsQuit();
-                if (isQuit) {
-                    break;
+
+
+                if (GameMapUtils.isLessMinAmountGrass(gameMap)) {
+                    Action addGrass = new PlaceGrassAction();
+                    addGrass.execute(gameMap, entityFactory);
                 }
-                if (isStopped) {
-                    Thread.sleep(1000);
+                if (GameMapUtils.isLessMinAmountRabbits(gameMap)) {
+                    Action addRabbits = new PlaceRabbitsAction();
+                    addRabbits.execute(gameMap, entityFactory);
                 }
-                if (isNextTurn || isEndlessLoop) {
-                    if (GameMapUtils.isLessMinAmountGrass(gameMap)) {
-                        Action addGrass = new PlaceGrassAction();
-                        addGrass.execute(gameMap, entityFactory);
-                    }
-                    if (GameMapUtils.isLessMinAmountRabbits(gameMap)) {
-                        Action addRabbits = new PlaceRabbitsAction();
-                        addRabbits.execute(gameMap, entityFactory);
-                    }
-                    executeTurnActions();
-                    gameMapConsoleRenderer.render(gameMap, entityRenderer);
-                    System.out.println();
-                    turnsAmount++;
-                    System.out.println("amount of turns " + " " + turnsAmount);
-                    Thread.sleep(1000);
-                    gameController.setNextTurn(false);
-                }
+                executeTurnActions();
+                gameMapConsoleRenderer.render(gameMap, entityRenderer);
+                System.out.println();
+                turnsAmount++;
+                System.out.println("amount of turns " + " " + turnsAmount);
+                Thread.sleep(2000);
 
 
             }
