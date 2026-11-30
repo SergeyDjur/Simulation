@@ -24,6 +24,7 @@ public class Simulation {
     private volatile boolean isEndlessLoop = false;
     private volatile boolean isQuit = false;
 
+
     public Simulation(GameMapFactory gameMapFactory, GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
         this.gameMapFactory = gameMapFactory;
 
@@ -51,14 +52,26 @@ public class Simulation {
         }
     }
 
+    public synchronized void makeNextTurn() {
+        isNextTurn = true;
+        this.notify();
+    }
+
     public void startSimulation() {
         executeInitActions();
         int turnsAmount = 0;
 
         try {
             while (true) {
-
-
+                if (isQuit == true) {
+                    return;
+                }
+                synchronized (this) {
+                    while (!isNextTurn) {
+                        this.wait();
+                    }
+                }
+                
                 if (GameMapUtils.isLessMinAmountGrass(gameMap)) {
                     Action addGrass = new PlaceGrassAction();
                     addGrass.execute(gameMap, entityFactory);
@@ -72,7 +85,9 @@ public class Simulation {
                 System.out.println();
                 turnsAmount++;
                 System.out.println("amount of turns " + " " + turnsAmount);
+
                 Thread.sleep(2000);
+                isNextTurn = false;
 
 
             }
