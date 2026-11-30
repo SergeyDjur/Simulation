@@ -19,6 +19,7 @@ public class Simulation {
     private final EntityFactory entityFactory;
     private final EntityRenderer entityRenderer;
     private final GameMapConsoleRenderer gameMapConsoleRenderer;
+    private  volatile boolean isNextTurn = false;
 
     public Simulation(GameMapFactory gameMapFactory, GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
         this.gameMapFactory = gameMapFactory;
