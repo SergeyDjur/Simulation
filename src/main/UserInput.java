@@ -41,12 +41,10 @@ public class UserInput {
 
             if (command.equalsIgnoreCase("N")) {
 
-
+                gameController.makeNextTurn();
 
             }
             if (command.equalsIgnoreCase("S")) {
-
-
 
 
             }
