@@ -20,7 +20,6 @@ public class Simulation {
     private final EntityRenderer entityRenderer;
     private final GameMapConsoleRenderer gameMapConsoleRenderer;
     private volatile boolean isNextTurn = false;
-    private volatile boolean isPaused = false;
     private volatile boolean isEndlessLoop = false;
     private volatile boolean isQuit = false;
 
@@ -64,8 +63,6 @@ public class Simulation {
 
     public synchronized void setOnPause() {
         isEndlessLoop = false;
-        isPaused = true;
-
     }
 
 
@@ -108,7 +105,7 @@ public class Simulation {
                 System.out.println("amount of turns " + " " + turnsAmount);
                 Thread.sleep(2000);
                 isNextTurn = false;
-                
+
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
