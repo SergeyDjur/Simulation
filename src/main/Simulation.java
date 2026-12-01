@@ -68,6 +68,15 @@ public class Simulation {
 
     }
 
+
+    public synchronized void quitGame() {
+        isNextTurn = false;
+        isEndlessLoop = false;
+        isQuit = true;
+        this.notify();
+    }
+
+
     public void startSimulation() {
         executeInitActions();
         int turnsAmount = 0;
@@ -83,6 +92,7 @@ public class Simulation {
                     }
                 }
 
+
                 if (GameMapUtils.isLessMinAmountGrass(gameMap)) {
                     Action addGrass = new PlaceGrassAction();
                     addGrass.execute(gameMap, entityFactory);
@@ -96,11 +106,9 @@ public class Simulation {
                 System.out.println();
                 turnsAmount++;
                 System.out.println("amount of turns " + " " + turnsAmount);
-
                 Thread.sleep(2000);
                 isNextTurn = false;
-
-
+                
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
