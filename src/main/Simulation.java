@@ -62,6 +62,12 @@ public class Simulation {
         this.notify();
     }
 
+    public synchronized void setOnPause() {
+        isEndlessLoop = false;
+        isPaused = true;
+
+    }
+
     public void startSimulation() {
         executeInitActions();
         int turnsAmount = 0;
