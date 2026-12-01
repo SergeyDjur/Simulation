@@ -11,7 +11,6 @@ import main.utils.GameMapUtils;
 
 import java.util.List;
 
-
 public class Simulation {
     private final GameMapFactory gameMapFactory;
 
@@ -77,18 +76,16 @@ public class Simulation {
         int turnsAmount = 0;
         try {
             while (true) {
-                if (isQuit == true) {
-                   return;
-                }
 
                 synchronized (this) {
-                    while (!isNextTurn && !isEndlessLoop ) {
+                    while (!isNextTurn && !isEndlessLoop && !isQuit) {
                         this.wait();
                     }
 
                 }
-
-
+                if (isQuit) {
+                    return;
+                }
 
                 if (GameMapUtils.isLessMinAmountGrass(gameMap)) {
                     Action addGrass = new PlaceGrassAction();
