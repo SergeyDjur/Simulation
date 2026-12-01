@@ -20,4 +20,7 @@ public class GameController {
     public void pauseSimulation() {
         simulation.setOnPause();
     }
+    public void quitSimulation () {
+        simulation.quitGame();
+    }
 }
