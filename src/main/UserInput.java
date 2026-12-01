@@ -47,8 +47,9 @@ public class UserInput {
                 gameController.startEndlessSimulation();
             }
             if (command.equalsIgnoreCase("Q")) {
-
+                gameController.quitSimulation();
                 isWorking = false;
+                scanner.close();
             }
             if (!command.equalsIgnoreCase("p") && !command.equalsIgnoreCase("n") && !command.equalsIgnoreCase("s") && !command.equalsIgnoreCase("q")) {
                 System.out.println("unknown command");
