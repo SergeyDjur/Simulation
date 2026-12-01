@@ -67,8 +67,6 @@ public class Simulation {
 
 
     public synchronized void quitGame() {
-        isNextTurn = false;
-        isEndlessLoop = false;
         isQuit = true;
         this.notify();
     }
@@ -77,17 +75,19 @@ public class Simulation {
     public void startSimulation() {
         executeInitActions();
         int turnsAmount = 0;
-
         try {
             while (true) {
                 if (isQuit == true) {
-                    return;
+                   return;
                 }
+
                 synchronized (this) {
-                    while (!isNextTurn && !isEndlessLoop) {
+                    while (!isNextTurn && !isEndlessLoop ) {
                         this.wait();
                     }
+
                 }
+
 
 
                 if (GameMapUtils.isLessMinAmountGrass(gameMap)) {
@@ -105,6 +105,7 @@ public class Simulation {
                 System.out.println("amount of turns " + " " + turnsAmount);
                 Thread.sleep(2000);
                 isNextTurn = false;
+
 
             }
         } catch (InterruptedException e) {
