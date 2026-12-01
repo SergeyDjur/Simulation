@@ -35,8 +35,7 @@ public class UserInput {
 
             }
             if (command.equalsIgnoreCase("P")) {
-
-
+                gameController.pauseSimulation();
             }
 
             if (command.equalsIgnoreCase("N")) {
