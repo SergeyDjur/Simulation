@@ -9,18 +9,18 @@ public class GameController {
     }
 
 
-    public void makeNextTurn() {
-        simulation.makeNextTurn();
+    public void nextTurn() {
+        simulation.nextTurn();
     }
 
-    public void startEndlessSimulation() {
-        simulation.startEndlessSimulation();
+    public void startSimulation() {
+        simulation.startSimulation();
     }
 
     public void pauseSimulation() {
-        simulation.setOnPause();
+        simulation.pauseSimulation();
     }
     public void quitSimulation () {
-        simulation.quitGame();
+        simulation.quitSimulation();
     }
 }
