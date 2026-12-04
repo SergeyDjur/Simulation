@@ -67,33 +67,33 @@ public class GameMapUtils {
 
     public static boolean isLessMinAmountGrass(GameMap gameMap) {
         int restGrass = calculateRestGrass(gameMap);
-        return restGrass <= GameSettings.MIN_AMOUNT_GRASS;
+        return restGrass <= SimulationSettings.MIN_AMOUNT_GRASS;
     }
 
     public static boolean isLessMinAmountRabbits(GameMap gameMap) {
         int restRabbits = calculateRestRabbits(gameMap);
-        return restRabbits <= GameSettings.MIN_AMOUNT_RABBITS;
+        return restRabbits <= SimulationSettings.MIN_AMOUNT_RABBITS;
     }
 
     public static int calculateMaxAmountRabbits(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_RABBITS_DENSITY);
+        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_RABBITS_DENSITY);
 
     }
 
     public static int calculateMaxAmountFoxes(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_FOXES_DENSITY);
+        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_FOXES_DENSITY);
     }
 
     public static int calculateMaxAmountGrass(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_GRASS_DENSITY);
+        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_GRASS_DENSITY);
     }
 
     public static int calculateMaxAmountRocks(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_ROCKS_DENSITY);
+        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_ROCKS_DENSITY);
     }
 
     public static int calculateMaxAmountTrees(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_TREES_DENSITY);
+        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_TREES_DENSITY);
     }
 
 }
