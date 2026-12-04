@@ -21,18 +21,18 @@ public class UserInput {
         while (isWorking) {
 
             String command = scanner.nextLine();
-
-            if (command.length() != 1) {
+            if (!isSingleLetter(command)) {
                 System.out.println("type a value");
                 continue;
             }
+
             char input = command.charAt(0);
 
-            if (!Character.isLetter(input)) {
+            if (!isLetter(input)) {
                 System.out.println("only letters allowed");
                 continue;
-
             }
+
             if (command.equalsIgnoreCase(PAUSE_COMMAND)) {
                 gameController.pauseSimulation();
             }
@@ -55,6 +55,15 @@ public class UserInput {
             }
         }
     }
+
+    private boolean isLetter(char input) {
+        return Character.isLetter(input);
+    }
+
+    private boolean isSingleLetter(String command) {
+        return command.length() == 1;
+    }
+
 
     private void printMenu() {
         System.out.printf("to put on pause press %s%n", PAUSE_COMMAND);
