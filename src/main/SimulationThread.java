@@ -10,6 +10,6 @@ public class SimulationThread extends Thread {
 
     @Override
     public void run() {
-        simulation.startSimulation();
+        simulation.runSimulation();
     }
 }
