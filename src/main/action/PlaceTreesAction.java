@@ -11,7 +11,7 @@ import main.utils.RandomCoordinatesGenerator;
 public class PlaceTreesAction implements Action {
     @Override
     public void execute(GameMap gameMap, EntityFactory entityFactory) {
-        int maxAmountTrees = GameSettings.calculateDefaultPercentTrees(gameMap);
+        int maxAmountTrees = GameSettings.calculateMaxAmountTrees(gameMap);
 
         for (int placed = 0; placed < maxAmountTrees; placed++) {
             Coordinates treePosition = RandomCoordinatesGenerator.generate(gameMap);
