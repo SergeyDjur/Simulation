@@ -55,6 +55,24 @@ public class BFSPathFinder {
     }
 
 
+    private static final List<Coordinates> COORDINATES_SHIFT =
+            List.of(new Coordinates(0, +1),
+
+                    new Coordinates(0, -1),
+
+                    new Coordinates(+1, 0),
+
+                    new Coordinates(-1, 0),
+
+                    new Coordinates(+1, +1),
+
+                    new Coordinates(+1, -1),
+
+                    new Coordinates(-1, +1),
+
+                    new Coordinates(-1, -1));
+
+
    
 
     private static List<Coordinates> reversePath(Map<Coordinates, Coordinates> kidParent, Coordinates start, Coordinates target) {
