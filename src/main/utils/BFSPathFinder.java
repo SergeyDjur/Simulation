@@ -55,53 +55,7 @@ public class BFSPathFinder {
     }
 
 
-    private static List<Coordinates> getNeighbours(GameMap gameMap, Coordinates exploringCell) {
-        List<Coordinates> neighbours = new ArrayList<>();
-
-        Coordinates rightNeighbour = new Coordinates(exploringCell.row(), exploringCell.column() + 1);
-        if (GameMapUtils.isInsideMap(gameMap, rightNeighbour)) {
-            neighbours.add(rightNeighbour);
-        }
-
-        Coordinates leftNeighbour = new Coordinates(exploringCell.row(), exploringCell.column() - 1);
-        if (GameMapUtils.isInsideMap(gameMap, leftNeighbour)) {
-            neighbours.add(leftNeighbour);
-        }
-
-        Coordinates upNeighbour = new Coordinates(exploringCell.row() + 1, exploringCell.column());
-        if (GameMapUtils.isInsideMap(gameMap, upNeighbour)) {
-            neighbours.add(upNeighbour);
-        }
-
-        Coordinates downNeighbour = new Coordinates(exploringCell.row() - 1, exploringCell.column());
-        if (GameMapUtils.isInsideMap(gameMap, downNeighbour)) {
-            neighbours.add(downNeighbour);
-        }
-
-        Coordinates upLeftNeighbour = new Coordinates(exploringCell.row() + 1, exploringCell.column() - 1);
-        if (GameMapUtils.isInsideMap(gameMap, upLeftNeighbour)) {
-            neighbours.add(upLeftNeighbour);
-        }
-
-        Coordinates upRightNeighbour = new Coordinates(exploringCell.row() + 1, exploringCell.column() + 1);
-        if (GameMapUtils.isInsideMap(gameMap, upRightNeighbour)) {
-            neighbours.add(upRightNeighbour);
-        }
-
-        Coordinates downRightNeighbour = new Coordinates(exploringCell.row() - 1, exploringCell.column() + 1);
-        if (GameMapUtils.isInsideMap(gameMap, downRightNeighbour)) {
-            neighbours.add(downRightNeighbour);
-        }
-
-        Coordinates downLeftNeighbour = new Coordinates(exploringCell.row() - 1, exploringCell.column() - 1);
-        if (GameMapUtils.isInsideMap(gameMap, downLeftNeighbour)) {
-            neighbours.add(downLeftNeighbour);
-        }
-
-        return neighbours;
-
-    }
-
+   
 
     private static List<Coordinates> reversePath(Map<Coordinates, Coordinates> kidParent, Coordinates start, Coordinates target) {
         List<Coordinates> path = new ArrayList<>();
