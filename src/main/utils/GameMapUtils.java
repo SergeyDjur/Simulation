@@ -7,6 +7,8 @@ import main.entity.Grass;
 import main.entity.Rabbit;
 import main.gameMap.GameMap;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class GameMapUtils {
@@ -22,8 +24,17 @@ public class GameMapUtils {
         throw new IllegalArgumentException(coordinates + " is out of bounds");
     }
 
-    public static boolean isInsideMap(GameMap gameMap, Coordinates neighbour) {
-        return neighbour.row() >= 0 && neighbour.row() < gameMap.getRow() && neighbour.column() >= 0 && neighbour.column() < gameMap.getColumn();
+
+    public static List<Coordinates> getNeighbours(GameMap gameMap, Coordinates exploringCell) {
+        List<Coordinates> neighbours = new ArrayList<>();
+        for (Coordinates shift : COORDINATES_SHIFT) {
+            Coordinates neighbour = new Coordinates(exploringCell.row() + shift.row(), exploringCell.column() + shift.column());
+            if (isInsideMap(gameMap, neighbour)) {
+                neighbours.add(neighbour);
+            }
+
+        }
+        return neighbours;
     }
 
 
@@ -94,6 +105,27 @@ public class GameMapUtils {
 
     public static int calculateMaxAmountTrees(GameMap gameMap) {
         return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_TREES_DENSITY);
+    }
+
+    private static final List<Coordinates> COORDINATES_SHIFT =
+            List.of(new Coordinates(0, +1),
+
+                    new Coordinates(0, -1),
+
+                    new Coordinates(+1, 0),
+
+                    new Coordinates(-1, 0),
+
+                    new Coordinates(+1, +1),
+
+                    new Coordinates(+1, -1),
+
+                    new Coordinates(-1, +1),
+
+                    new Coordinates(-1, -1));
+
+    private static boolean isInsideMap(GameMap gameMap, Coordinates neighbour) {
+        return neighbour.row() >= 0 && neighbour.row() < gameMap.getRow() && neighbour.column() >= 0 && neighbour.column() < gameMap.getColumn();
     }
 
 }
