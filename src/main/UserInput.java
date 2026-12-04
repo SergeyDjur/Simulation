@@ -39,11 +39,11 @@ public class UserInput {
 
             if (command.equalsIgnoreCase(NEXT_TURN_COMMAND)) {
 
-                gameController.makeNextTurn();
+                gameController.nextTurn();
 
             }
             if (command.equalsIgnoreCase(ENDLESS_SIMULATION_COMMAND)) {
-                gameController.startEndlessSimulation();
+                gameController.startSimulation();
             }
             if (command.equalsIgnoreCase(QUIT_SIMULATION_COMMAND)) {
                 gameController.quitSimulation();
