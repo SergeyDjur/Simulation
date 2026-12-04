@@ -5,7 +5,7 @@ import main.entity.*;
 import main.utils.EntityType;
 
 public class EntityFactory {
-    public Entity createEntity(EntityType entityType, Coordinates coordinates) {
+    public Entity create(EntityType entityType, Coordinates coordinates) {
         switch (entityType) {
             case RABBIT -> {
                 return new Rabbit(coordinates);
