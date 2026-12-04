@@ -3,17 +3,18 @@ package main;
 import java.util.Scanner;
 
 public class UserInput {
-    public Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner;
     private final GameController gameController;
     private boolean isWorking = true;
 
     public UserInput(GameController gameController) {
+        this.scanner = new Scanner(System.in);
         this.gameController = gameController;
     }
 
 
     public void commandListener() {
-        
+
         while (isWorking) {
 
             String command = scanner.nextLine();
