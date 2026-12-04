@@ -99,7 +99,7 @@ public class Simulation {
                 gameMapConsoleRenderer.render(gameMap, entityRenderer);
                 System.out.println();
                 turnsAmount++;
-                System.out.println("amount of turns " + " " + turnsAmount);
+                System.out.printf("amount of turns %d%n", turnsAmount);
                 Thread.sleep(2000);
                 isNextTurn = false;
 
