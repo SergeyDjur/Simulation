@@ -16,7 +16,7 @@ public class UserInput {
         this.gameController = gameController;
     }
 
-    public void commandListener() {
+    public void readCommand() {
         printMenu();
         while (isWorking) {
 
