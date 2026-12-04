@@ -6,16 +6,16 @@ public class UserInput {
     private final Scanner scanner;
     private final GameController gameController;
     private boolean isWorking = true;
-    private static final char PAUSE_COMMAND = 'P';
-    private static final char NEXT_TURN_COMMAND = 'N';
-    private static final char ENDLESS_SIMULATION_COMMAND = 'S';
-    private static final char QUIT_SIMULATION_COMMAND = 'Q';
+    private static final String PAUSE_COMMAND = "P";
+    private static final String NEXT_TURN_COMMAND = "N";
+    private static final String ENDLESS_SIMULATION_COMMAND = "S";
+    private static final String QUIT_SIMULATION_COMMAND = "Q";
 
     public UserInput(GameController gameController) {
         this.scanner = new Scanner(System.in);
         this.gameController = gameController;
     }
-    
+
     public void commandListener() {
 
         while (isWorking) {
@@ -33,24 +33,24 @@ public class UserInput {
                 continue;
 
             }
-            if (command.equalsIgnoreCase("P")) {
+            if (command.equalsIgnoreCase(PAUSE_COMMAND)) {
                 gameController.pauseSimulation();
             }
 
-            if (command.equalsIgnoreCase("N")) {
+            if (command.equalsIgnoreCase(NEXT_TURN_COMMAND)) {
 
                 gameController.makeNextTurn();
 
             }
-            if (command.equalsIgnoreCase("S")) {
+            if (command.equalsIgnoreCase(ENDLESS_SIMULATION_COMMAND)) {
                 gameController.startEndlessSimulation();
             }
-            if (command.equalsIgnoreCase("Q")) {
+            if (command.equalsIgnoreCase(QUIT_SIMULATION_COMMAND)) {
                 gameController.quitSimulation();
                 isWorking = false;
                 scanner.close();
             }
-            if (!command.equalsIgnoreCase("p") && !command.equalsIgnoreCase("n") && !command.equalsIgnoreCase("s") && !command.equalsIgnoreCase("q")) {
+            if (!command.equalsIgnoreCase(PAUSE_COMMAND) && !command.equalsIgnoreCase(NEXT_TURN_COMMAND) && !command.equalsIgnoreCase(ENDLESS_SIMULATION_COMMAND) && !command.equalsIgnoreCase(QUIT_SIMULATION_COMMAND)) {
                 System.out.println("unknown command");
             }
         }
