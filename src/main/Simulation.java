@@ -50,28 +50,28 @@ public class Simulation {
         }
     }
 
-    public synchronized void makeNextTurn() {
+    public synchronized void nextTurn() {
         isNextTurn = true;
         this.notify();
     }
 
-    public synchronized void startEndlessSimulation() {
+    public synchronized void startSimulation() {
         isEndlessLoop = true;
         this.notify();
     }
 
-    public synchronized void setOnPause() {
+    public synchronized void pauseSimulation() {
         isEndlessLoop = false;
     }
 
 
-    public synchronized void quitGame() {
+    public synchronized void quitSimulation() {
         isQuit = true;
         this.notify();
     }
 
 
-    public void startSimulation() {
+    public void runSimulation() {
         executeInitActions();
         int turnsAmount = 0;
         try {
