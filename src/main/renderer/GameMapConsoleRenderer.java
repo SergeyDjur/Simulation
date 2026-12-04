@@ -10,9 +10,9 @@ public class GameMapConsoleRenderer {
         for (int rowValue = 0; rowValue < gameMap.getRow(); rowValue++) {
             StringBuilder line = new StringBuilder();
             for (int columnValue = 0; columnValue < gameMap.getColumn(); columnValue++) {
-                Coordinates coordinates = new Coordinates(rowValue, columnValue);
-                Entity entity = gameMap.getEntityAtCoordinate(coordinates);
-                if (gameMap.isCoordinateEmpty(coordinates)) {
+                Coordinates gameMapPosition = new Coordinates(rowValue, columnValue);
+                Entity entity = gameMap.getEntityAtCoordinate(gameMapPosition);
+                if (gameMap.isCoordinateEmpty(gameMapPosition)) {
                     line.append(EntityEmoji.emptySpaceEmoji);
                 } else {
                     line.append(entityRenderer.render(entity));
