@@ -12,7 +12,7 @@ public class UserInputThread extends Thread {
 
     @Override
     public void run() {
-        userInput.commandListener();
+        userInput.readCommand();
     }
 
 }
