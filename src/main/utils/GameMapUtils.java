@@ -75,4 +75,25 @@ public class GameMapUtils {
         return restRabbits <= GameSettings.MIN_AMOUNT_RABBITS;
     }
 
+    public static int calculateMaxAmountRabbits(GameMap gameMap) {
+        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_RABBITS_DENSITY);
+
+    }
+
+    public static int calculateMaxAmountFoxes(GameMap gameMap) {
+        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_FOXES_DENSITY);
+    }
+
+    public static int calculateMaxAmountGrass(GameMap gameMap) {
+        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_GRASS_DENSITY);
+    }
+
+    public static int calculateMaxAmountRocks(GameMap gameMap) {
+        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_ROCKS_DENSITY);
+    }
+
+    public static int calculateMaxAmountTrees(GameMap gameMap) {
+        return (int) (gameMap.getRow() * gameMap.getColumn() * GameSettings.MAX_TREES_DENSITY);
+    }
+
 }
