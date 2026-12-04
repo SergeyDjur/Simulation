@@ -15,7 +15,7 @@ public class PlaceFoxesAction implements Action {
 
         for (int placed = 0; placed < maxAmountFoxes; placed++) {
             Coordinates foxPosition = RandomCoordinatesGenerator.generate(gameMap);
-            Entity fox = entityFactory.createEntity(EntityType.FOX, foxPosition);
+            Entity fox = entityFactory.create(EntityType.FOX, foxPosition);
             gameMap.setUpEntity(gameMap, foxPosition, fox);
         }
     }
