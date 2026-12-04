@@ -14,25 +14,4 @@ public class GameSettings {
     private static final double MAX_GRASS_DENSITY = 0.08;
     private static final double MAX_ROCKS_DENSITY = 0.01;
     private static final double MAX_TREES_DENSITY = 0.01;
-
-    public static int calculateMaxAmountRabbits(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * MAX_RABBITS_DENSITY);
-
-    }
-
-    public static int calculateMaxAmountFoxes(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * MAX_FOXES_DENSITY);
-    }
-
-    public static int calculateMaxAmountGrass(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * MAX_GRASS_DENSITY);
-    }
-
-    public static int calculateMaxAmountRocks(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * MAX_ROCKS_DENSITY);
-    }
-
-    public static int calculateMaxAmountTrees(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * MAX_TREES_DENSITY);
-    }
 }
