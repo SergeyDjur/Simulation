@@ -11,7 +11,6 @@ public class BFSPathFinder {
 
     }
 
-
     public static List<Coordinates> findPath(GameMap gameMap, Coordinates currentPosition, Class<? extends Entity> targetEntity) {
 
         Queue<Coordinates> exploringCells = new ArrayDeque<>();
@@ -30,7 +29,7 @@ public class BFSPathFinder {
                 return reversePath(parentKid, currentPosition, exploringCell);
             }
 
-            List<Coordinates> neighbours = getNeighbours(gameMap, exploringCell);
+            List<Coordinates> neighbours = GameMapUtils.getNeighbours(gameMap, exploringCell);
             for (Coordinates neighbour : neighbours) {
                 if (exploredCells.contains(neighbour)) {
                     continue;
@@ -47,42 +46,10 @@ public class BFSPathFinder {
         }
         return List.of();
 
-
     }
 
     private static boolean isTarget(Entity exploringEntity, Class<? extends Entity> targetEntity) {
         return targetEntity.isInstance(exploringEntity);
-    }
-
-
-    private static final List<Coordinates> COORDINATES_SHIFT =
-            List.of(new Coordinates(0, +1),
-
-                    new Coordinates(0, -1),
-
-                    new Coordinates(+1, 0),
-
-                    new Coordinates(-1, 0),
-
-                    new Coordinates(+1, +1),
-
-                    new Coordinates(+1, -1),
-
-                    new Coordinates(-1, +1),
-
-                    new Coordinates(-1, -1));
-
-
-    private static List<Coordinates> getNeighbours(GameMap gameMap, Coordinates exploringCell) {
-        List<Coordinates> neighbours = new ArrayList<>();
-        for (Coordinates shift : COORDINATES_SHIFT) {
-            Coordinates neighbour = new Coordinates(exploringCell.row() + shift.row(), exploringCell.column() + shift.column());
-            if (GameMapUtils.isInsideMap(gameMap, neighbour)) {
-                neighbours.add(neighbour);
-            }
-
-        }
-        return neighbours;
     }
 
     private static List<Coordinates> reversePath(Map<Coordinates, Coordinates> kidParent, Coordinates start, Coordinates target) {
@@ -96,8 +63,6 @@ public class BFSPathFinder {
         Collections.reverse(path);
         return new ArrayList<>(path);
 
-
     }
-
 
 }
