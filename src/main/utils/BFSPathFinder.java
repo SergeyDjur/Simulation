@@ -52,12 +52,12 @@ public class BFSPathFinder {
         return targetEntity.isInstance(exploringEntity);
     }
 
-    private static List<Coordinates> reversePath(Map<Coordinates, Coordinates> kidParent, Coordinates start, Coordinates target) {
+    private static List<Coordinates> reversePath(Map<Coordinates, Coordinates> parentKid, Coordinates start, Coordinates target) {
         List<Coordinates> path = new ArrayList<>();
         Coordinates current = target;
         while (current != null && !current.equals(start)) {
             path.add(current);
-            current = kidParent.get(current);
+            current = parentKid.get(current);
 
         }
         Collections.reverse(path);
