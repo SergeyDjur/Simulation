@@ -17,7 +17,7 @@ public class UserInput {
     }
 
     public void commandListener() {
-
+        printMenu();
         while (isWorking) {
 
             String command = scanner.nextLine();
@@ -54,6 +54,13 @@ public class UserInput {
                 System.out.println("unknown command");
             }
         }
+    }
+
+    private void printMenu() {
+        System.out.printf("to put on pause press %s%n", PAUSE_COMMAND);
+        System.out.printf("to make next turn press %s%n", NEXT_TURN_COMMAND);
+        System.out.printf("to start endless simulation press %s%n", ENDLESS_SIMULATION_COMMAND);
+        System.out.printf("to quit simulation press %s%n", QUIT_SIMULATION_COMMAND);
     }
 
 }
