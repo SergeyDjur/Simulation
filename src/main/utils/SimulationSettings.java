@@ -1,7 +1,7 @@
 package main.utils;
 
-public class GameSettings {
-    private GameSettings() {
+public class SimulationSettings {
+    private SimulationSettings() {
 
     }
 
