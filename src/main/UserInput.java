@@ -50,7 +50,8 @@ public class UserInput {
                 isWorking = false;
                 scanner.close();
             }
-            if (!command.equalsIgnoreCase(PAUSE_COMMAND) && !command.equalsIgnoreCase(NEXT_TURN_COMMAND) && !command.equalsIgnoreCase(ENDLESS_SIMULATION_COMMAND) && !command.equalsIgnoreCase(QUIT_SIMULATION_COMMAND)) {
+
+            if (isWrongCommand(command)) {
                 System.out.println("unknown command");
             }
         }
@@ -62,6 +63,10 @@ public class UserInput {
 
     private boolean isSingleLetter(String command) {
         return command.length() == 1;
+    }
+
+    private boolean isWrongCommand(String command) {
+        return !command.equalsIgnoreCase(PAUSE_COMMAND) && !command.equalsIgnoreCase(NEXT_TURN_COMMAND) && !command.equalsIgnoreCase(ENDLESS_SIMULATION_COMMAND) && !command.equalsIgnoreCase(QUIT_SIMULATION_COMMAND);
     }
 
 
