@@ -13,12 +13,7 @@ public class UserInput {
 
 
     public void commandListener() {
-        System.out.println("to put on pause press 'P'");
-        System.out.println("to make next turn press 'N'");
-        System.out.println("to start endless simulation press 'S'");
-        System.out.println("to quit simulation press 'Q'");
-
-
+        
         while (isWorking) {
 
             String command = scanner.nextLine();
