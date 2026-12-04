@@ -58,7 +58,7 @@ public class BFSPathFinder {
 
     }
 
-    private static List<Coordinates> rebuildPath(Map<Coordinates, Coordinates> kidParent, Coordinates start, Coordinates target) {
+    private static List<Coordinates> reversePath(Map<Coordinates, Coordinates> kidParent, Coordinates start, Coordinates target) {
         List<Coordinates> path = new ArrayList<>();
         Coordinates current = target;
         while (current != null && !current.equals(start)) {
@@ -87,7 +87,7 @@ public class BFSPathFinder {
             Coordinates exploringCell = exploringCells.poll();
             Entity exploringEntity = gameMap.getEntityAtCoordinate(exploringCell);
             if (targetEntity.isInstance(exploringEntity)) {
-                return rebuildPath(kidParent, currentPosition, exploringCell);
+                return reversePath(kidParent, currentPosition, exploringCell);
             }
             List<Coordinates> neighbours = getNeighbours(gameMap, exploringCell);
             for (Coordinates neighbour : neighbours) {
