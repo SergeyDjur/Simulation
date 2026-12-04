@@ -78,7 +78,7 @@ public class BFSPathFinder {
         Queue<Coordinates> exploringCells = new ArrayDeque<>();
         Set<Coordinates> exploredCells = new HashSet<>();
 
-        Map<Coordinates, Coordinates> kidParent = new HashMap<>();
+        Map<Coordinates, Coordinates> parentKid = new HashMap<>();
 
         exploringCells.add(currentPosition);
         exploredCells.add(currentPosition);
@@ -87,7 +87,7 @@ public class BFSPathFinder {
             Coordinates exploringCell = exploringCells.poll();
             Entity exploringEntity = gameMap.getEntityAtCoordinate(exploringCell);
             if (targetEntity.isInstance(exploringEntity)) {
-                return reversePath(kidParent, currentPosition, exploringCell);
+                return reversePath(parentKid, currentPosition, exploringCell);
             }
             List<Coordinates> neighbours = getNeighbours(gameMap, exploringCell);
             for (Coordinates neighbour : neighbours) {
@@ -98,7 +98,7 @@ public class BFSPathFinder {
                 if (neighbourEntity != null && !targetEntity.isInstance(neighbourEntity)) {
                     continue;
                 }
-                kidParent.put(neighbour, exploringCell);
+                parentKid.put(neighbour, exploringCell);
                 exploringCells.add(neighbour);
                 exploredCells.add(neighbour);
             }
