@@ -73,7 +73,17 @@ public class BFSPathFinder {
                     new Coordinates(-1, -1));
 
 
-   
+    private static List<Coordinates> getNeighbours(GameMap gameMap, Coordinates exploringCell) {
+        List<Coordinates> neighbours = new ArrayList<>();
+        for (Coordinates shift : COORDINATES_SHIFT) {
+            Coordinates neighbour = new Coordinates(exploringCell.row() + shift.row(), exploringCell.column() + shift.column());
+            if (GameMapUtils.isInsideMap(gameMap, neighbour)) {
+                neighbours.add(neighbour);
+            }
+
+        }
+        return neighbours;
+    }
 
     private static List<Coordinates> reversePath(Map<Coordinates, Coordinates> kidParent, Coordinates start, Coordinates target) {
         List<Coordinates> path = new ArrayList<>();
