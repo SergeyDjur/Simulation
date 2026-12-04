@@ -6,13 +6,16 @@ public class UserInput {
     private final Scanner scanner;
     private final GameController gameController;
     private boolean isWorking = true;
+    private static final char PAUSE_COMMAND = 'P';
+    private static final char NEXT_TURN_COMMAND = 'N';
+    private static final char ENDLESS_SIMULATION_COMMAND = 'S';
+    private static final char QUIT_SIMULATION_COMMAND = 'Q';
 
     public UserInput(GameController gameController) {
         this.scanner = new Scanner(System.in);
         this.gameController = gameController;
     }
-
-
+    
     public void commandListener() {
 
         while (isWorking) {
