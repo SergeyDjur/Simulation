@@ -14,9 +14,9 @@ public class Rabbit extends Herbivore {
     @Override
     protected void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition) {
 
-        Entity entityTarget = gameMap.getEntityAtCoordinate(targetPosition);
+        Entity target = gameMap.getEntityAtCoordinate(targetPosition);
 
-        if (super.food.isInstance(entityTarget)) {
+        if (food.isInstance(target)) {
             gameMap.removeEntity(targetPosition);
             increaseHP();
         }
