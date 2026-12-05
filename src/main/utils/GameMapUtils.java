@@ -44,34 +44,6 @@ public class GameMapUtils {
 
     }
 
-    public static int calculateRestGrass(GameMap gameMap) {
-        Map<Coordinates, Entity> entities = gameMap.getEntities();
-        int restGrass = 0;
-        for (Map.Entry<Coordinates, Entity> entryGrass : entities.entrySet()) {
-            Entity entity = entryGrass.getValue();
-            String name = entity.getClass().getSimpleName();
-            if (name.equals(Grass.class.getSimpleName())) {
-                restGrass++;
-            }
-        }
-        return restGrass;
-    }
-
-    public static int calculateRestRabbits(GameMap gameMap) {
-        Map<Coordinates, Entity> entities = gameMap.getEntities();
-        int restRabbits = 0;
-
-        for (Map.Entry<Coordinates, Entity> entryGrass : entities.entrySet()) {
-            Entity entity = entryGrass.getValue();
-            String name = entity.getClass().getSimpleName();
-            if (name.equals(Rabbit.class.getSimpleName())) {
-                restRabbits++;
-            }
-
-        }
-        return restRabbits;
-    }
-
     public static boolean isLessMinAmountGrass(GameMap gameMap) {
         int restGrass = calculateRestGrass(gameMap);
         return restGrass <= SimulationSettings.MIN_AMOUNT_GRASS;
@@ -102,7 +74,7 @@ public class GameMapUtils {
     public static int calculateMaxAmountTrees(GameMap gameMap) {
         return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_TREES_DENSITY);
     }
-
+    
     private static final List<Coordinates> COORDINATES_SHIFT =
             List.of(new Coordinates(0, +1),
 
