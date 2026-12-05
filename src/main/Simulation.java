@@ -2,11 +2,14 @@ package main;
 
 import main.action.*;
 import main.action.Action;
+import main.entity.Grass;
+import main.entity.Rabbit;
 import main.factory.EntityFactory;
 import main.gameMap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
 import main.utils.GameMapUtils;
+import main.utils.SimulationSettings;
 
 import java.util.List;
 
@@ -84,14 +87,7 @@ public class Simulation implements SimulationControls, SimulationRunner {
                     return;
                 }
 
-                if (GameMapUtils.isLessMinAmountGrass(gameMap)) {
-                    Action addGrass = new SpawnGrassAction();
-                    addGrass.execute(gameMap, entityFactory);
-                }
-                if (GameMapUtils.isLessMinAmountRabbits(gameMap)) {
-                    Action addRabbits = new SpawnRabbitsAction();
-                    addRabbits.execute(gameMap, entityFactory);
-                }
+
                 executeTurnActions();
                 gameMapConsoleRenderer.render(gameMap, entityRenderer);
                 System.out.println();
