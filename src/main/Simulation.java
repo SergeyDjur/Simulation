@@ -86,7 +86,14 @@ public class Simulation implements SimulationControls, SimulationRunner {
                 if (isQuit) {
                     return;
                 }
-
+                if (GameMapUtils.isLessMinAmountEntity(gameMap, Grass.class, SimulationSettings.MIN_AMOUNT_GRASS)) {
+                    Action addGrass = new SpawnGrassAction();
+                    addGrass.execute(gameMap, entityFactory);
+                }
+                if (GameMapUtils.isLessMinAmountEntity(gameMap, Rabbit.class,SimulationSettings.MIN_AMOUNT_RABBITS)) {
+                    Action addRabbits = new SpawnRabbitsAction();
+                    addRabbits.execute(gameMap, entityFactory);
+                }
 
                 executeTurnActions();
                 gameMapConsoleRenderer.render(gameMap, entityRenderer);
