@@ -3,7 +3,6 @@ package main;
 import main.action.*;
 import main.action.Action;
 import main.factory.EntityFactory;
-import main.factory.GameMapFactory;
 import main.gameMap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
@@ -31,7 +30,7 @@ public class Simulation implements SimulationControls, SimulationRunner {
 
     }
 
-    List<Action> initActions = List.of(new PlaceRabbitsAction(), new PlaceGrassAction(), new PlaceFoxesAction(), new PlaceRocksAction(), new PlaceTreesAction());
+    List<Action> initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
     List<Action> turnActions = List.of(new MoveAllCreaturesAction());
 
 
@@ -86,11 +85,11 @@ public class Simulation implements SimulationControls, SimulationRunner {
                 }
 
                 if (GameMapUtils.isLessMinAmountGrass(gameMap)) {
-                    Action addGrass = new PlaceGrassAction();
+                    Action addGrass = new SpawnGrassAction();
                     addGrass.execute(gameMap, entityFactory);
                 }
                 if (GameMapUtils.isLessMinAmountRabbits(gameMap)) {
-                    Action addRabbits = new PlaceRabbitsAction();
+                    Action addRabbits = new SpawnRabbitsAction();
                     addRabbits.execute(gameMap, entityFactory);
                 }
                 executeTurnActions();
