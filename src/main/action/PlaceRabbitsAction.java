@@ -17,7 +17,7 @@ public class PlaceRabbitsAction implements Action {
         for (int placed = 0; placed < missingRabbits; placed++) {
             Coordinates rabbitPosition = RandomCoordinatesGenerator.generate(gameMap);
             Entity rabbit = entityFactory.create(EntityType.RABBIT, rabbitPosition);
-            gameMap.setUpEntity(gameMap, rabbitPosition, rabbit);
+            gameMap.setUpEntity(rabbitPosition, rabbit);
         }
     }
 
