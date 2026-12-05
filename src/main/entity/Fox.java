@@ -16,8 +16,7 @@ public class Fox extends Predator {
 
         Creature entityTarget = (Creature) gameMap.getEntityAtCoordinate(targetPosition);
         if (super.food.isInstance(entityTarget)) {
-            int restTargetHP = entityTarget.HP - this.powerAttack;
-            entityTarget.setHP(restTargetHP);
+            entityTarget.takeDamage(powerAttack);
         }
 
     }
