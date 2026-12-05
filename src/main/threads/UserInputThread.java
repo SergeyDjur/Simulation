@@ -1,13 +1,12 @@
-package main;
+package main.threads;
 
-import main.simulation.GameController;
+import main.UserInput;
+import main.GameController;
 
 public class UserInputThread extends Thread {
     private final UserInput userInput;
-    private final GameController gameController;
 
     public UserInputThread(GameController gameController) {
-        this.gameController = gameController;
         this.userInput = new UserInput(gameController);
 
     }
