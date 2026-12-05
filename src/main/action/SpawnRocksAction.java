@@ -8,7 +8,7 @@ import main.utils.EntityType;
 import main.utils.GameMapUtils;
 import main.utils.RandomCoordinatesGenerator;
 
-public class PlaceRocksAction implements Action {
+public class SpawnRocksAction implements Action {
 
     @Override
     public void execute(GameMap gameMap, EntityFactory entityFactory) {
