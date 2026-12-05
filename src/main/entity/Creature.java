@@ -25,18 +25,13 @@ public abstract class Creature extends Entity {
         return coordinates;
     }
 
-    public void setHP(int HP) {
-        this.HP = HP;
-    }
-
     public int getHP() {
         return HP;
     }
 
     protected abstract void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition);
 
-
-    public boolean isPositionValid(GameMap gameMap) {
+    private boolean isPositionValid(GameMap gameMap) {
         return gameMap.getEntityAtCoordinate(this.coordinates) == this;
     }
 
