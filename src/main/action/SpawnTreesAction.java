@@ -8,7 +8,7 @@ import main.utils.EntityType;
 import main.utils.GameMapUtils;
 import main.utils.RandomCoordinatesGenerator;
 
-public class PlaceTreesAction implements Action {
+public class SpawnTreesAction implements Action {
     @Override
     public void execute(GameMap gameMap, EntityFactory entityFactory) {
         int maxAmountTrees = GameMapUtils.calculateMaxAmountTrees(gameMap);
