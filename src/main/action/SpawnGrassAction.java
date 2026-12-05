@@ -8,7 +8,7 @@ import main.utils.EntityType;
 import main.utils.GameMapUtils;
 import main.utils.RandomCoordinatesGenerator;
 
-public class PlaceGrassAction implements Action {
+public class SpawnGrassAction implements Action {
     @Override
     public void execute(GameMap gameMap, EntityFactory entityFactory) {
         int maxAmountGrass = GameMapUtils.calculateMaxAmountGrass(gameMap);
