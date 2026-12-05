@@ -7,8 +7,8 @@ import main.utils.GameMapUtils;
 import java.util.*;
 
 public class GameMap {
-    private int row;
-    private int column;
+    private final int row;
+    private final int column;
 
     public GameMap(int row, int column) {
         this.row = row;
