@@ -8,7 +8,7 @@ import main.utils.EntityType;
 import main.utils.GameMapUtils;
 import main.utils.RandomCoordinatesGenerator;
 
-public class PlaceRabbitsAction implements Action {
+public class SpawnRabbitsAction implements Action {
     @Override
     public void execute(GameMap gameMap, EntityFactory entityFactory) {
         int maxAmountRabbits = GameMapUtils.calculateMaxAmountRabbits(gameMap);
