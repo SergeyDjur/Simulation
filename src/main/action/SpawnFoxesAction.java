@@ -8,7 +8,7 @@ import main.utils.EntityType;
 import main.utils.GameMapUtils;
 import main.utils.RandomCoordinatesGenerator;
 
-public class PlaceFoxesAction implements Action {
+public class SpawnFoxesAction implements Action {
     @Override
     public void execute(GameMap gameMap, EntityFactory entityFactory) {
         int maxAmountFoxes = GameMapUtils.calculateMaxAmountFoxes(gameMap);
