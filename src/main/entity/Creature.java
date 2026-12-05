@@ -21,20 +21,6 @@ public abstract class Creature extends Entity {
         this.HP = EntitySettings.HEALTH;
     }
 
-    public Coordinates getCoordinates() {
-        return coordinates;
-    }
-
-    public int getHP() {
-        return HP;
-    }
-
-    protected abstract void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition);
-
-    private boolean isPositionValid(GameMap gameMap) {
-        return gameMap.getEntityAtCoordinate(this.coordinates) == this;
-    }
-
     public void makeMove(GameMap gameMap) {
         List<Coordinates> path = BFSPathFinder.findPath(gameMap, this.coordinates, food);
         if (!isPositionValid(gameMap)) {
@@ -59,5 +45,26 @@ public abstract class Creature extends Entity {
 
 
     }
+
+    public Coordinates getCoordinates() {
+        return coordinates;
+    }
+
+    public int getHP() {
+        return HP;
+    }
+
+    protected void takeDamage(int powerAttack) {
+        if (this.HP >= EntitySettings.MIN_HEALTH) {
+            this.HP = this.HP - powerAttack;
+        }
+    }
+    
+    protected abstract void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition);
+
+    private boolean isPositionValid(GameMap gameMap) {
+        return gameMap.getEntityAtCoordinate(this.coordinates) == this;
+    }
+
 
 }
