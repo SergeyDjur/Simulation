@@ -16,7 +16,7 @@ public class PlaceTreesAction implements Action {
         for (int placed = 0; placed < maxAmountTrees; placed++) {
             Coordinates treePosition = RandomCoordinatesGenerator.generate(gameMap);
             Entity tree = entityFactory.create(EntityType.TREE, treePosition);
-            gameMap.setUpEntity(gameMap, treePosition, tree);
+            gameMap.setUpEntity(treePosition, tree);
         }
     }
 
