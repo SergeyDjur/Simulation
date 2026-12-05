@@ -55,7 +55,13 @@ public class GameMapUtils {
         return rest;
 
     }
-    
+
+    public static boolean isLessMinAmountEntity(GameMap gameMap, Class<? extends Entity> entity, int minAmountEntity) {
+
+        int restEntity = calculateRestEntity(gameMap, entity);
+        return restEntity <= minAmountEntity;
+    }
+
     public static int calculateMaxAmountEntity(GameMap gameMap, double density) {
         return (int) (gameMap.getRow() * gameMap.getColumn() * density);
     }
