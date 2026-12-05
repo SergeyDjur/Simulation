@@ -43,6 +43,18 @@ public class GameMapUtils {
         gameMap.setUpEntity(nextPosition, entity);
 
     }
+    public static int calculateRestEntity(GameMap gameMap, Class<? extends Entity> targetType) {
+        Map<Coordinates, Entity> entities = gameMap.getEntities();
+        int rest = 0;
+        for (Map.Entry<Coordinates, Entity> entry : entities.entrySet()) {
+            Entity entity = entry.getValue();
+            if (targetType.isInstance(entity)) {
+                rest++;
+            }
+        }
+        return rest;
+
+    }
 
     public static boolean isLessMinAmountGrass(GameMap gameMap) {
         int restGrass = calculateRestGrass(gameMap);
@@ -74,7 +86,7 @@ public class GameMapUtils {
     public static int calculateMaxAmountTrees(GameMap gameMap) {
         return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_TREES_DENSITY);
     }
-    
+
     private static final List<Coordinates> COORDINATES_SHIFT =
             List.of(new Coordinates(0, +1),
 
