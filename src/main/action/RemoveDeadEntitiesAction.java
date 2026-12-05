@@ -17,14 +17,14 @@ public class RemoveDeadEntitiesAction implements Action {
             Entity entity = entry.getValue();
             if (entity instanceof Creature creature) {
                 int hp = creature.getHP();
-                if (isLessMinHp(hp)) {
+                if (isDead(hp)) {
                     gameMap.removeEntity(creature.getCoordinates());
                 }
             }
         }
     }
 
-    private boolean isLessMinHp(int hp) {
-        return hp < EntitySettings.MIN_HEALTH;
+    private boolean isDead(int hp) {
+        return hp <= EntitySettings.MIN_HEALTH;
     }
 }
