@@ -17,7 +17,7 @@ public class PlaceGrassAction implements Action {
         for (int placed = 0; placed < missingGrass; placed++) {
             Coordinates grassPosition = RandomCoordinatesGenerator.generate(gameMap);
             Entity grass = entityFactory.create(EntityType.GRASS, grassPosition);
-            gameMap.setUpEntity(gameMap, grassPosition, grass);
+            gameMap.setUpEntity(grassPosition, grass);
         }
     }
 
