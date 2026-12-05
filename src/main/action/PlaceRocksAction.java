@@ -17,7 +17,7 @@ public class PlaceRocksAction implements Action {
         for (int placed = 0; placed < maxAmountRocks; placed++) {
             Coordinates rockPosition = RandomCoordinatesGenerator.generate(gameMap);
             Entity rock = entityFactory.create(EntityType.ROCK, rockPosition);
-            gameMap.setUpEntity(gameMap, rockPosition, rock);
+            gameMap.setUpEntity(rockPosition, rock);
         }
     }
 
