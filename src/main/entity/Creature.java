@@ -29,12 +29,11 @@ public abstract class Creature extends Entity {
         this.HP = HP;
     }
 
-    public void setCoordinates(Coordinates coordinates) {
-        this.coordinates = coordinates;
+    public int getHP() {
+        return HP;
     }
 
     protected abstract void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition);
-
 
     public boolean isDead() {
         return this.HP <= 0;
@@ -53,12 +52,14 @@ public abstract class Creature extends Entity {
         if (path.isEmpty()) {
             return;
         }
+        System.out.println(this.HP);
 
         int amountSteps = Math.min(this.speed, path.size());
         for (int i = 0; i < amountSteps; i++) {
             Coordinates nextPosition = path.get(i);
             if (gameMap.isCoordinateEmpty(nextPosition)) {
                 GameMapUtils.makeMove(gameMap, this.coordinates, nextPosition, this);
+                this.coordinates = nextPosition;
             } else {
                 interact(gameMap, this.coordinates, nextPosition);
             }
