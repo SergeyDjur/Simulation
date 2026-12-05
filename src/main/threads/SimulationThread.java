@@ -1,6 +1,6 @@
-package main;
+package main.threads;
 
-import main.simulation.SimulationRunner;
+import main.SimulationRunner;
 
 public class SimulationThread extends Thread {
 
