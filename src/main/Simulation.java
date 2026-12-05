@@ -11,8 +11,8 @@ import main.utils.GameMapUtils;
 
 import java.util.List;
 
-public class Simulation {
-    private final GameMapFactory gameMapFactory;
+public class Simulation implements SimulationControls, SimulationRunner {
+
 
     private final GameMap gameMap;
     private final EntityFactory entityFactory;
@@ -23,9 +23,7 @@ public class Simulation {
     private volatile boolean isQuit = false;
 
 
-    public Simulation(GameMapFactory gameMapFactory, GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
-        this.gameMapFactory = gameMapFactory;
-
+    public Simulation( GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
         this.gameMap = gameMap;
         this.entityFactory = entityFactory;
         this.entityRenderer = entityRenderer;
