@@ -55,17 +55,7 @@ public class GameMapUtils {
         return rest;
 
     }
-
-    public static boolean isLessMinAmountGrass(GameMap gameMap) {
-        int restGrass = calculateRestEntity(gameMap, Grass.class);
-        return restGrass <= SimulationSettings.MIN_AMOUNT_GRASS;
-    }
-
-    public static boolean isLessMinAmountRabbits(GameMap gameMap) {
-        int restRabbits = calculateRestEntity(gameMap, Rabbit.class);
-        return restRabbits <= SimulationSettings.MIN_AMOUNT_RABBITS;
-    }
-
+    
     public static int calculateMaxAmountEntity(GameMap gameMap, double density) {
         return (int) (gameMap.getRow() * gameMap.getColumn() * density);
     }
