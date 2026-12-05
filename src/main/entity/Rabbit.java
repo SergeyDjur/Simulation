@@ -18,7 +18,7 @@ public class Rabbit extends Herbivore {
 
         if (super.food.isInstance(entityTarget)) {
             gameMap.removeEntity(targetPosition);
-            this.HP++;
+            increaseHP();
         }
 
     }
