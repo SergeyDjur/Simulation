@@ -21,11 +21,6 @@ public class Fox extends Predator {
         if (super.food.isInstance(entityTarget)) {
             int restTargetHP = entityTarget.HP - this.powerAttack;
             entityTarget.setHP(restTargetHP);
-            if (restTargetHP <= EntitySettings.MIN_HEALTH) {
-                gameMap.removeEntity(targetPosition);
-                GameMapUtils.makeMove(gameMap, currentPosition, targetPosition, this);
-            }
-
         }
 
     }
