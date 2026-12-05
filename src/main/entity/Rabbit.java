@@ -4,11 +4,8 @@ import main.Coordinates;
 import main.gameMap.GameMap;
 
 import main.utils.EntitySettings;
-import main.utils.GameMapUtils;
-
 
 public class Rabbit extends Herbivore {
-
 
     public Rabbit(Coordinates coordinates) {
         super(coordinates, EntitySettings.RABBIT_SPEED);
