@@ -59,7 +59,13 @@ public abstract class Creature extends Entity {
             this.HP = this.HP - powerAttack;
         }
     }
-    
+
+    protected void increaseHP() {
+        if (this.HP < EntitySettings.HEALTH) {
+            this.HP++;
+        }
+    }
+
     protected abstract void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition);
 
     private boolean isPositionValid(GameMap gameMap) {
