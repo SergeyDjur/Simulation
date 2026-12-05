@@ -1,7 +1,6 @@
 package main.utils;
 
 import main.Coordinates;
-import main.entity.Creature;
 import main.entity.Entity;
 import main.entity.Grass;
 import main.entity.Rabbit;
@@ -65,27 +64,6 @@ public class GameMapUtils {
     public static boolean isLessMinAmountRabbits(GameMap gameMap) {
         int restRabbits = calculateRestEntity(gameMap, Rabbit.class);
         return restRabbits <= SimulationSettings.MIN_AMOUNT_RABBITS;
-    }
-
-    public static int calculateMaxAmountRabbits(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_RABBITS_DENSITY);
-
-    }
-
-    public static int calculateMaxAmountFoxes(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_FOXES_DENSITY);
-    }
-
-    public static int calculateMaxAmountGrass(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_GRASS_DENSITY);
-    }
-
-    public static int calculateMaxAmountRocks(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_ROCKS_DENSITY);
-    }
-
-    public static int calculateMaxAmountTrees(GameMap gameMap) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * SimulationSettings.MAX_TREES_DENSITY);
     }
 
     private static final List<Coordinates> COORDINATES_SHIFT =
