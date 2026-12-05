@@ -35,9 +35,6 @@ public abstract class Creature extends Entity {
 
     protected abstract void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition);
 
-    public boolean isDead() {
-        return this.HP <= 0;
-    }
 
     public boolean isPositionValid(GameMap gameMap) {
         return gameMap.getEntityAtCoordinate(this.coordinates) == this;
@@ -45,7 +42,7 @@ public abstract class Creature extends Entity {
 
     public void makeMove(GameMap gameMap) {
         List<Coordinates> path = BFSPathFinder.findPath(gameMap, this.coordinates, food);
-        if (isDead() || !isPositionValid(gameMap)) {
+        if (!isPositionValid(gameMap)) {
             return;
         }
 
