@@ -55,9 +55,7 @@ public abstract class Creature extends Entity {
     }
 
     protected void takeDamage(int powerAttack) {
-        if (this.HP >= EntitySettings.MIN_HEALTH) {
-            this.HP = this.HP - powerAttack;
-        }
+        this.HP = Math.max(this.HP - powerAttack, EntitySettings.MIN_HEALTH);
     }
 
     protected void increaseHP() {
