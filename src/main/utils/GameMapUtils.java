@@ -66,6 +66,10 @@ public class GameMapUtils {
         return restRabbits <= SimulationSettings.MIN_AMOUNT_RABBITS;
     }
 
+    public static int calculateMaxAmountEntity(GameMap gameMap, double density) {
+        return (int) (gameMap.getRow() * gameMap.getColumn() * density);
+    }
+
     private static final List<Coordinates> COORDINATES_SHIFT =
             List.of(new Coordinates(0, +1),
 
