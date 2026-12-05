@@ -17,8 +17,8 @@ public class GameMap {
 
     private final Map<Coordinates, Entity> entities = new HashMap<>();
 
-    public void setUpEntity(GameMap gameMap, Coordinates coordinates, Entity entity) {
-        GameMapUtils.validate(gameMap, coordinates);
+    public void setUpEntity(Coordinates coordinates, Entity entity) {
+        GameMapUtils.validate(this, coordinates);
         if (isCoordinateEmpty(coordinates)) {
             entities.put(coordinates, entity);
 
