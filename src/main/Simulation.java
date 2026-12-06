@@ -25,7 +25,7 @@ public class Simulation implements SimulationControls, SimulationRunner {
     private volatile boolean isQuit = false;
 
 
-    public Simulation( GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
+    public Simulation(GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
         this.gameMap = gameMap;
         this.entityFactory = entityFactory;
         this.entityRenderer = entityRenderer;
@@ -34,7 +34,7 @@ public class Simulation implements SimulationControls, SimulationRunner {
     }
 
     List<Action> initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
-    List<Action> turnActions = List.of(new MoveAllCreaturesAction(),new RemoveDeadEntitiesAction());
+    List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction());
 
 
     public void executeInitActions() {
@@ -72,10 +72,12 @@ public class Simulation implements SimulationControls, SimulationRunner {
 
 
     public void runSimulation() {
+
         executeInitActions();
         int turnsAmount = 0;
         try {
             while (true) {
+
 
                 synchronized (this) {
                     while (!isNextTurn && !isEndlessLoop && !isQuit) {
@@ -86,21 +88,13 @@ public class Simulation implements SimulationControls, SimulationRunner {
                 if (isQuit) {
                     return;
                 }
-                if (GameMapUtils.isLessMinAmountEntity(gameMap, Grass.class, SimulationSettings.MIN_AMOUNT_GRASS)) {
-                    Action addGrass = new SpawnGrassAction();
-                    addGrass.execute(gameMap, entityFactory);
-                }
-                if (GameMapUtils.isLessMinAmountEntity(gameMap, Rabbit.class,SimulationSettings.MIN_AMOUNT_RABBITS)) {
-                    Action addRabbits = new SpawnRabbitsAction();
-                    addRabbits.execute(gameMap, entityFactory);
-                }
 
                 executeTurnActions();
                 gameMapConsoleRenderer.render(gameMap, entityRenderer);
                 System.out.println();
                 turnsAmount++;
                 System.out.printf("amount of turns %d%n", turnsAmount);
-                Thread.sleep(2000);
+                Thread.sleep(1000);
                 isNextTurn = false;
 
 
@@ -111,3 +105,7 @@ public class Simulation implements SimulationControls, SimulationRunner {
     }
 
 }
+
+/*
+
+ */
