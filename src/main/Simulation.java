@@ -2,19 +2,14 @@ package main;
 
 import main.action.*;
 import main.action.Action;
-import main.entity.Grass;
-import main.entity.Rabbit;
 import main.factory.EntityFactory;
 import main.gameMap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
-import main.utils.GameMapUtils;
-import main.utils.SimulationSettings;
 
 import java.util.List;
 
 public class Simulation implements SimulationControls, SimulationRunner {
-
 
     private final GameMap gameMap;
     private final EntityFactory entityFactory;
@@ -23,7 +18,9 @@ public class Simulation implements SimulationControls, SimulationRunner {
     private volatile boolean isNextTurn = false;
     private volatile boolean isEndlessLoop = false;
     private volatile boolean isQuit = false;
-
+    private int turnsAmount = 0;
+    private final List<Action> initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
+    private final List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
 
     public Simulation(GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
         this.gameMap = gameMap;
@@ -31,23 +28,6 @@ public class Simulation implements SimulationControls, SimulationRunner {
         this.entityRenderer = entityRenderer;
         this.gameMapConsoleRenderer = gameMapConsoleRenderer;
 
-    }
-
-    private final List<Action> initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
-    private final List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
-
-
-    public void executeInitActions() {
-        for (Action a : initActions) {
-            a.execute(gameMap, entityFactory);
-
-        }
-    }
-
-    public void executeTurnActions() {
-        for (Action b : turnActions) {
-            b.execute(gameMap, entityFactory);
-        }
     }
 
     public synchronized void nextTurn() {
@@ -70,15 +50,12 @@ public class Simulation implements SimulationControls, SimulationRunner {
         this.notify();
     }
 
-
     public void runSimulation() {
 
         executeInitActions();
-        int turnsAmount = 0;
+
         try {
             while (true) {
-
-
                 synchronized (this) {
                     while (!isNextTurn && !isEndlessLoop && !isQuit) {
                         this.wait();
@@ -97,15 +74,23 @@ public class Simulation implements SimulationControls, SimulationRunner {
                 Thread.sleep(1000);
                 isNextTurn = false;
 
-
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
     }
 
+    private void executeInitActions() {
+        for (Action a : initActions) {
+            a.execute(gameMap, entityFactory);
+
+        }
+    }
+
+    private void executeTurnActions() {
+        for (Action b : turnActions) {
+            b.execute(gameMap, entityFactory);
+        }
+    }
+
 }
-
-/*
-
- */
