@@ -34,7 +34,7 @@ public class Simulation implements SimulationControls, SimulationRunner {
     }
 
     List<Action> initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
-    List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction());
+    List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
 
 
     public void executeInitActions() {
