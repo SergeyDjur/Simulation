@@ -10,15 +10,12 @@ import main.utils.SimulationSettings;
 
 import java.util.List;
 
-public class Simulation  {
+public class Simulation implements SimulationControls {
 
     private final GameMap gameMap;
     private final EntityFactory entityFactory;
     private final EntityRenderer entityRenderer;
     private final GameMapConsoleRenderer gameMapConsoleRenderer;
-    private volatile boolean isNextTurn = false;
-    private volatile boolean isEndlessLoop = false;
-    private volatile boolean isQuit = false;
     private int turnsAmount = 0;
     private boolean isRunning = false;
     private final List<Action> initActions;
@@ -42,7 +39,7 @@ public class Simulation  {
         System.out.printf("amount of turns %d%n", turnsAmount);
     }
 
-    public synchronized void startSimulation() {
+    public void startSimulation() {
         isRunning = true;
         while (isRunning) {
             nextTurn();
