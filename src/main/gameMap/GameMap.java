@@ -30,6 +30,7 @@ public class GameMap {
     }
 
     public Entity getEntityAtCoordinate(Coordinates coordinates) {
+        GameMapUtils.validate(this, coordinates);
         return entities.get(coordinates);
     }
 
