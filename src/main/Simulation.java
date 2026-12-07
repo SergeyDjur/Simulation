@@ -32,9 +32,12 @@ public class Simulation implements SimulationControls, SimulationRunner {
         executeInitActions();
     }
 
-    public synchronized void nextTurn() {
-        isNextTurn = true;
-        this.notify();
+    public  void nextTurn() {
+       executeTurnActions();
+        gameMapConsoleRenderer.render(gameMap, entityRenderer);
+        System.out.println();
+        turnsAmount++;
+        System.out.printf("amount of turns %d%n", turnsAmount);
     }
 
     public synchronized void startSimulation() {
