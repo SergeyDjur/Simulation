@@ -20,6 +20,7 @@ public class Simulation implements SimulationControls, SimulationRunner {
     private volatile boolean isEndlessLoop = false;
     private volatile boolean isQuit = false;
     private int turnsAmount = 0;
+    private boolean isRunning = false;
     private final List<Action> initActions;
     private final List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
 
@@ -33,8 +34,8 @@ public class Simulation implements SimulationControls, SimulationRunner {
         executeInitActions();
     }
 
-    public  void nextTurn() {
-       executeTurnActions();
+    public void nextTurn() {
+        executeTurnActions();
         gameMapConsoleRenderer.render(gameMap, entityRenderer);
         System.out.println();
         turnsAmount++;
@@ -96,6 +97,7 @@ public class Simulation implements SimulationControls, SimulationRunner {
             b.execute(gameMap, entityFactory);
         }
     }
+
     private void sleep() {
         try {
             Thread.sleep(SimulationSettings.SLEEP_TIME);
