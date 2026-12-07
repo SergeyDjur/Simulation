@@ -11,7 +11,7 @@ public class GameMapConsoleRenderer {
             StringBuilder line = new StringBuilder();
             for (int columnValue = 0; columnValue < gameMap.getColumn(); columnValue++) {
                 Coordinates gameMapPosition = new Coordinates(rowValue, columnValue);
-                Entity entity = gameMap.getEntityAtCoordinate(gameMapPosition);
+                Entity entity = gameMap.getEntity(gameMapPosition);
                 if (gameMap.isCoordinateEmpty(gameMapPosition)) {
                     line.append(EntityEmoji.emptySpaceEmoji);
                 } else {
