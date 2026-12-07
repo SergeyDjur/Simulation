@@ -19,7 +19,7 @@ public class Simulation implements SimulationControls, SimulationRunner {
     private volatile boolean isEndlessLoop = false;
     private volatile boolean isQuit = false;
     private int turnsAmount = 0;
-    private final List<Action> initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
+    private final List<Action> initActions;
     private final List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
 
     public Simulation(GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
@@ -28,6 +28,8 @@ public class Simulation implements SimulationControls, SimulationRunner {
         this.entityRenderer = entityRenderer;
         this.gameMapConsoleRenderer = gameMapConsoleRenderer;
 
+        this.initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
+        executeInitActions();
     }
 
     public synchronized void nextTurn() {
@@ -51,8 +53,6 @@ public class Simulation implements SimulationControls, SimulationRunner {
     }
 
     public void runSimulation() {
-
-        executeInitActions();
 
         try {
             while (true) {
