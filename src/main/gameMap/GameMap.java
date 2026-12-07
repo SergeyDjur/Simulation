@@ -29,7 +29,7 @@ public class GameMap {
         return !entities.containsKey(coordinates);
     }
 
-    public Entity getEntityAtCoordinate(Coordinates coordinates) {
+    public Entity getEntity(Coordinates coordinates) {
         GameMapUtils.validate(this, coordinates);
         return entities.get(coordinates);
     }
