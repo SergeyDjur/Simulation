@@ -10,7 +10,7 @@ import main.utils.SimulationSettings;
 
 import java.util.List;
 
-public class Simulation implements SimulationControls, SimulationRunner {
+public class Simulation  {
 
     private final GameMap gameMap;
     private final EntityFactory entityFactory;
@@ -49,44 +49,6 @@ public class Simulation implements SimulationControls, SimulationRunner {
             sleep();
         }
 
-    }
-
-    public synchronized void pauseSimulation() {
-        isEndlessLoop = false;
-    }
-
-
-    public synchronized void quitSimulation() {
-        isQuit = true;
-        this.notify();
-    }
-
-    public void runSimulation() {
-
-        try {
-            while (true) {
-                synchronized (this) {
-                    while (!isNextTurn && !isEndlessLoop && !isQuit) {
-                        this.wait();
-                    }
-
-                }
-                if (isQuit) {
-                    return;
-                }
-
-                executeTurnActions();
-                gameMapConsoleRenderer.render(gameMap, entityRenderer);
-                System.out.println();
-                turnsAmount++;
-                System.out.printf("amount of turns %d%n", turnsAmount);
-                Thread.sleep(1000);
-                isNextTurn = false;
-
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
     }
 
     private void executeInitActions() {
