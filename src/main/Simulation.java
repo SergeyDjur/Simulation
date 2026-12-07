@@ -43,8 +43,12 @@ public class Simulation implements SimulationControls, SimulationRunner {
     }
 
     public synchronized void startSimulation() {
-        isEndlessLoop = true;
-        this.notify();
+        isRunning = true;
+        while (isRunning) {
+            nextTurn();
+            sleep();
+        }
+
     }
 
     public synchronized void pauseSimulation() {
