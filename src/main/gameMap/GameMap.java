@@ -35,6 +35,7 @@ public class GameMap {
     }
 
     public void removeEntity(Coordinates coordinates) {
+        GameMapUtils.validate(this, coordinates);
         entities.remove(coordinates);
     }
 
