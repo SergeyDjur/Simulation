@@ -6,6 +6,7 @@ import main.factory.EntityFactory;
 import main.gameMap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
+import main.utils.SimulationSettings;
 
 import java.util.List;
 
@@ -93,6 +94,13 @@ public class Simulation implements SimulationControls, SimulationRunner {
     private void executeTurnActions() {
         for (Action b : turnActions) {
             b.execute(gameMap, entityFactory);
+        }
+    }
+    private void sleep() {
+        try {
+            Thread.sleep(SimulationSettings.SLEEP_TIME);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
         }
     }
 
