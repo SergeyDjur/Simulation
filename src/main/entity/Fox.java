@@ -14,7 +14,7 @@ public class Fox extends Predator {
     @Override
     protected void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition) {
 
-        Entity entityTarget = gameMap.getEntityAtCoordinate(targetPosition);
+        Entity entityTarget = gameMap.getEntity(targetPosition);
         if (entityTarget instanceof Creature target) {
             if (food.isInstance(target)) {
                 target.takeDamage(powerAttack);
