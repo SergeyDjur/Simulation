@@ -9,13 +9,12 @@ import java.util.*;
 public class GameMap {
     private final int row;
     private final int column;
+    private final Map<Coordinates, Entity> entities = new HashMap<>();
 
     public GameMap(int row, int column) {
         this.row = row;
         this.column = column;
     }
-
-    private final Map<Coordinates, Entity> entities = new HashMap<>();
 
     public void setUpEntity(Coordinates coordinates, Entity entity) {
         GameMapUtils.validate(this, coordinates);
@@ -26,6 +25,7 @@ public class GameMap {
     }
 
     public boolean isCoordinateEmpty(Coordinates coordinates) {
+        GameMapUtils.validate(this, coordinates);
         return !entities.containsKey(coordinates);
     }
 
