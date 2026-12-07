@@ -12,4 +12,5 @@ public class SimulationSettings {
     public static final double MAX_GRASS_DENSITY = 0.08;
     public static final double MAX_ROCKS_DENSITY = 0.01;
     public static final double MAX_TREES_DENSITY = 0.01;
+    private static final int SLEEP_TIME = 2000;
 }
