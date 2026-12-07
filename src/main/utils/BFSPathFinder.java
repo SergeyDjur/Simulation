@@ -23,7 +23,7 @@ public class BFSPathFinder {
 
         while (!exploringCells.isEmpty()) {
             Coordinates exploringCell = exploringCells.poll();
-            Entity exploringEntity = gameMap.getEntityAtCoordinate(exploringCell);
+            Entity exploringEntity = gameMap.getEntity(exploringCell);
 
             if (isTarget(exploringEntity, targetEntity)) {
                 return reversePath(parentKid, currentPosition, exploringCell);
@@ -34,7 +34,7 @@ public class BFSPathFinder {
                 if (exploredCells.contains(neighbour)) {
                     continue;
                 }
-                Entity neighbourEntity = gameMap.getEntityAtCoordinate(neighbour);
+                Entity neighbourEntity = gameMap.getEntity(neighbour);
                 if (neighbourEntity != null && !targetEntity.isInstance(neighbourEntity)) {
                     continue;
                 }
