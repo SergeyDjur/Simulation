@@ -28,11 +28,11 @@ public class Simulation implements SimulationControls {
         this.gameMapConsoleRenderer = gameMapConsoleRenderer;
 
         this.initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
-        executeInitActions();
+
     }
 
     public void nextTurn() {
-        executeTurnActions();
+
         gameMapConsoleRenderer.render(gameMap, entityRenderer);
         System.out.println();
         turnsAmount++;
@@ -48,18 +48,12 @@ public class Simulation implements SimulationControls {
 
     }
 
-    private void executeInitActions() {
-        for (Action a : initActions) {
-            a.execute(gameMap, entityFactory);
+    public void pauseSimulation() {
 
-        }
     }
 
-    private void executeTurnActions() {
-        for (Action b : turnActions) {
-            b.execute(gameMap, entityFactory);
-        }
-    }
+
+  
 
     private void sleep() {
         try {
