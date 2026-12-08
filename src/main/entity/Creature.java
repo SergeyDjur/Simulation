@@ -27,7 +27,6 @@ public abstract class Creature extends Entity {
         if (path.isEmpty()) {
             return;
         }
-        System.out.println(this.HP);
 
         int amountSteps = Math.min(this.speed, path.size());
         for (int i = 0; i < amountSteps; i++) {
@@ -62,5 +61,5 @@ public abstract class Creature extends Entity {
     }
 
     protected abstract void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition);
-    
+
 }
