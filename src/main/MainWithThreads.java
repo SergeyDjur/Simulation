@@ -5,9 +5,10 @@ import main.factory.GameMapFactory;
 import main.gameMap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
+import main.threads.SimulationRunner;
 import main.threads.UserInputThread;
 
-public class Main {
+public class MainWithThreads {
 
 
     public static void main(String[] args) {
@@ -18,11 +19,16 @@ public class Main {
         EntityRenderer entityRenderer = new EntityRenderer();
         GameMapConsoleRenderer gameMapConsoleRenderer = new GameMapConsoleRenderer();
         Simulation simulation = new Simulation(gameMap, entityFactory, entityRenderer, gameMapConsoleRenderer);
-        GameController gameController = new GameController(simulation);
-        UserInputThread userInputThread = new UserInputThread(gameController);
-        // SimulationThread simulationThread = new SimulationThread(simulation);
+        SimulationController simulationController = new SimulationController(simulation);
+
+        UserInput userInput = new UserInput(simulationController);
+
+        SimulationRunner simulationRunner = new SimulationRunner(simulation);
+
+        UserInputThread userInputThread = new UserInputThread(userInput);
+
         userInputThread.start();
-        // simulationThread.start();
+        simulationRunner.start();
 
 
     }
