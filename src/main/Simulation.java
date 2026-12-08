@@ -7,17 +7,19 @@ import main.gameMap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
 import main.utils.SimulationSettings;
+import org.w3c.dom.ls.LSOutput;
 
 import java.util.List;
 
-public class Simulation implements SimulationControls {
+public class Simulation {
 
     private final GameMap gameMap;
     private final EntityFactory entityFactory;
     private final EntityRenderer entityRenderer;
     private final GameMapConsoleRenderer gameMapConsoleRenderer;
     private int turnsAmount = 0;
-    private boolean isRunning = false;
+    private volatile boolean isRunning = false;
+    private volatile boolean isPaused = false;
     private final List<Action> initActions;
     private final List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
 
@@ -42,6 +44,9 @@ public class Simulation implements SimulationControls {
     public void startSimulation() {
         isRunning = true;
         while (isRunning) {
+            if (isPaused) {
+                continue;
+            }
             nextTurn();
             sleep();
         }
@@ -49,9 +54,9 @@ public class Simulation implements SimulationControls {
     }
 
     public void pauseSimulation() {
+        isPaused = true;
 
     }
-
 
     private void executeActions(List<Action> actions) {
         for (Action action : actions) {
@@ -68,3 +73,4 @@ public class Simulation implements SimulationControls {
     }
 
 }
+
