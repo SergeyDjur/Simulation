@@ -5,7 +5,6 @@ import main.factory.GameMapFactory;
 import main.gameMap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
-import main.threads.UserInputThread;
 
 public class MainWithoutThreads {
     public static void main(String[] args) {
