@@ -7,7 +7,6 @@ import main.gameMap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
 import main.utils.SimulationSettings;
-import org.w3c.dom.ls.LSOutput;
 
 import java.util.List;
 
