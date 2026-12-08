@@ -4,16 +4,19 @@ import java.util.Scanner;
 
 public class UserInput {
     private final Scanner scanner;
-    private final GameController gameController;
+    private final SimulationController simulationController;
     private boolean isWorking = true;
     private static final String PAUSE_COMMAND = "P";
     private static final String NEXT_TURN_COMMAND = "N";
     private static final String ENDLESS_SIMULATION_COMMAND = "S";
     private static final String QUIT_SIMULATION_COMMAND = "Q";
+    private static final String RESUME_SIMULATION_COMMAND = "R";
 
-    public UserInput(GameController gameController) {
+    public UserInput(SimulationController simulationController) {
+        this.simulationController = simulationController;
+
         this.scanner = new Scanner(System.in);
-        this.gameController = gameController;
+
     }
 
     public void readCommand() {
@@ -34,21 +37,22 @@ public class UserInput {
             }
 
             if (command.equalsIgnoreCase(PAUSE_COMMAND)) {
-                gameController.pauseSimulation();
+                simulationController.pauseSimulation();
             }
 
             if (command.equalsIgnoreCase(NEXT_TURN_COMMAND)) {
-
-                gameController.nextTurn();
-
+                simulationController.nextTurn();
             }
             if (command.equalsIgnoreCase(ENDLESS_SIMULATION_COMMAND)) {
-                gameController.startSimulation();
+                simulationController.startSimulation();
             }
             if (command.equalsIgnoreCase(QUIT_SIMULATION_COMMAND)) {
-                gameController.quitSimulation();
                 isWorking = false;
+                simulationController.quitSimulation();
                 scanner.close();
+            }
+            if (command.equalsIgnoreCase(RESUME_SIMULATION_COMMAND)) {
+                simulationController.resumeSimulation();
             }
 
             if (isWrongCommand(command)) {
@@ -66,7 +70,7 @@ public class UserInput {
     }
 
     private boolean isWrongCommand(String command) {
-        return !command.equalsIgnoreCase(PAUSE_COMMAND) && !command.equalsIgnoreCase(NEXT_TURN_COMMAND) && !command.equalsIgnoreCase(ENDLESS_SIMULATION_COMMAND) && !command.equalsIgnoreCase(QUIT_SIMULATION_COMMAND);
+        return !command.equalsIgnoreCase(PAUSE_COMMAND) && !command.equalsIgnoreCase(NEXT_TURN_COMMAND) && !command.equalsIgnoreCase(ENDLESS_SIMULATION_COMMAND) && !command.equalsIgnoreCase(QUIT_SIMULATION_COMMAND) && !command.equalsIgnoreCase(RESUME_SIMULATION_COMMAND);
     }
 
 
@@ -75,6 +79,7 @@ public class UserInput {
         System.out.printf("to make next turn press %s%n", NEXT_TURN_COMMAND);
         System.out.printf("to start endless simulation press %s%n", ENDLESS_SIMULATION_COMMAND);
         System.out.printf("to quit simulation press %s%n", QUIT_SIMULATION_COMMAND);
+        System.out.printf("to resume simulation press %s%n", RESUME_SIMULATION_COMMAND);
     }
 
 }
