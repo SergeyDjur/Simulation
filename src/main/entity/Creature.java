@@ -27,18 +27,19 @@ public abstract class Creature extends Entity {
         if (path.isEmpty()) {
             return;
         }
-
+        
         int amountSteps = Math.min(this.speed, path.size());
+
         for (int i = 0; i < amountSteps; i++) {
             Coordinates nextPosition = path.get(i);
+            if (!gameMap.isCoordinateEmpty(nextPosition)) {
+                interact(gameMap, this.coordinates, nextPosition);
+            }
             if (gameMap.isCoordinateEmpty(nextPosition)) {
                 GameMapUtils.makeMove(gameMap, this.coordinates, nextPosition, this);
                 this.coordinates = nextPosition;
-            } else {
-                interact(gameMap, this.coordinates, nextPosition);
             }
         }
-
 
     }
 
