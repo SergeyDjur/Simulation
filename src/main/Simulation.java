@@ -57,8 +57,13 @@ public class Simulation {
         isPaused = true;
 
     }
+
     public void resumeSimulation() {
         isPaused = false;
+    }
+
+    public void quitSimulation() {
+        isRunning = false;
     }
 
     private void executeActions(List<Action> actions) {
