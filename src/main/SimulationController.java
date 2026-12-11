@@ -10,4 +10,12 @@ public class SimulationController {
         this.simulation = simulation;
     }
 
+    public void nextTurn() {
+        synchronized (monitor) {
+            isPaused = false;
+            monitor.notifyAll();
+            isPaused = true;
+        }
+    }
+
 }
