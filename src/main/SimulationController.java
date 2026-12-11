@@ -25,4 +25,11 @@ public class SimulationController {
         }
     }
 
+    public void resume() {
+        synchronized (monitor) {
+            isPaused = false;
+            monitor.notifyAll();
+        }
+    }
+
 }
