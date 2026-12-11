@@ -51,20 +51,7 @@ public class Simulation {
         }
 
     }
-
-    public void pauseSimulation() {
-        isPaused = true;
-
-    }
-
-    public void resumeSimulation() {
-        isPaused = false;
-    }
-
-    public void quitSimulation() {
-        isRunning = false;
-    }
-
+    
     private void executeActions(List<Action> actions) {
         for (Action action : actions) {
             action.execute(gameMap, entityFactory);
