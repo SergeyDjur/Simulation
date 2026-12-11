@@ -32,4 +32,11 @@ public class SimulationController {
         }
     }
 
+    public void stop() {
+        synchronized (monitor) {
+            isRunning = false;
+            monitor.notifyAll();
+        }
+    }
+
 }
