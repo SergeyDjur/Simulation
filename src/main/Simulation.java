@@ -36,6 +36,7 @@ public class Simulation {
         System.out.println();
         turnsAmount++;
         System.out.printf("amount of turns %d%n", turnsAmount);
+        sleep();
     }
 
     public void startSimulation() {
