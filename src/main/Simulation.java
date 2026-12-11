@@ -17,8 +17,6 @@ public class Simulation {
     private final EntityRenderer entityRenderer;
     private final GameMapConsoleRenderer gameMapConsoleRenderer;
     private int turnsAmount = 0;
-    private volatile boolean isRunning = false;
-    private volatile boolean isPaused = false;
     private final List<Action> initActions;
     private final List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
 
@@ -41,17 +39,12 @@ public class Simulation {
     }
 
     public void startSimulation() {
-        isRunning = true;
-        while (isRunning) {
-            if (isPaused) {
-                continue;
-            }
+        while (true) {
             nextTurn();
             sleep();
         }
-
     }
-    
+
     private void executeActions(List<Action> actions) {
         for (Action action : actions) {
             action.execute(gameMap, entityFactory);
