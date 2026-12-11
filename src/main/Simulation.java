@@ -55,7 +55,7 @@ public class Simulation {
         try {
             Thread.sleep(SimulationSettings.SLEEP_TIME);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Thread.currentThread().interrupt();
         }
     }
 
