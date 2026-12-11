@@ -10,6 +10,29 @@ public class SimulationController {
         this.simulation = simulation;
     }
 
+
+    public void cycle() {
+        while (isRunning) {
+            synchronized (monitor) {
+                if (!isRunning) {
+                    break;
+                }
+                if (isPaused) {
+                    try {
+                        monitor.wait();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
+                if (!isRunning) {
+                    break;
+                }
+            }
+            simulation.nextTurn();
+        }
+    }
+
+
     public void nextTurn() {
         synchronized (monitor) {
             isPaused = false;
