@@ -1,25 +1,24 @@
 package main;
 
+import main.utils.UserCommands;
+
 import java.util.Scanner;
 
 public class UserInput {
+    private final UserMenu userMenu;
     private final Scanner scanner;
     private final SimulationController simulationController;
     private boolean isWorking = true;
-    private static final String PAUSE_COMMAND = "P";
-    private static final String NEXT_TURN_COMMAND = "N";
-    private static final String RUN_COMMAND = "S";
-    private static final String QUIT_COMMAND = "Q";
 
-    public UserInput(SimulationController simulationController) {
+
+    public UserInput(SimulationController simulationController,UserMenu userMenu) {
+        this.userMenu = userMenu;
         this.simulationController = simulationController;
-
         this.scanner = new Scanner(System.in);
-
     }
 
     public void readCommand() {
-        printMenu();
+        userMenu.print();
         while (isWorking) {
 
             String command = scanner.nextLine();
@@ -34,21 +33,21 @@ public class UserInput {
                 System.out.println("only letters allowed");
                 continue;
             }
-            if (command.equalsIgnoreCase(QUIT_COMMAND)) {
+            if (command.equalsIgnoreCase(UserCommands.QUIT_COMMAND)) {
                 isWorking = false;
                 simulationController.stop();
                 scanner.close();
             }
-            if (command.equalsIgnoreCase(NEXT_TURN_COMMAND)) {
+            if (command.equalsIgnoreCase(UserCommands.NEXT_TURN_COMMAND)) {
                 simulationController.nextTurn();
             }
 
-            if (command.equalsIgnoreCase(PAUSE_COMMAND)) {
+            if (command.equalsIgnoreCase(UserCommands.PAUSE_COMMAND)) {
                 simulationController.setOnPause();
             }
 
 
-            if (command.equalsIgnoreCase(RUN_COMMAND)) {
+            if (command.equalsIgnoreCase(UserCommands.RUN_COMMAND)) {
                 simulationController.resume();
             }
 
@@ -67,15 +66,7 @@ public class UserInput {
     }
 
     private boolean isWrongCommand(String command) {
-        return !command.equalsIgnoreCase(PAUSE_COMMAND) && !command.equalsIgnoreCase(NEXT_TURN_COMMAND) && !command.equalsIgnoreCase(RUN_COMMAND) && !command.equalsIgnoreCase(QUIT_COMMAND);
-    }
-
-
-    private void printMenu() {
-        System.out.printf("to put on pause press %s%n", PAUSE_COMMAND);
-        System.out.printf("to make next turn press %s%n", NEXT_TURN_COMMAND);
-        System.out.printf("to start  simulation press %s%n", RUN_COMMAND);
-        System.out.printf("to quit simulation press %s%n", QUIT_COMMAND);
+        return !command.equalsIgnoreCase(UserCommands.PAUSE_COMMAND) && !command.equalsIgnoreCase(UserCommands.NEXT_TURN_COMMAND) && !command.equalsIgnoreCase(UserCommands.RUN_COMMAND) && !command.equalsIgnoreCase(UserCommands.QUIT_COMMAND);
     }
 
 }
