@@ -21,6 +21,7 @@ public class MoveAllCreaturesAction implements Action {
                 ((Creature) entity).makeMove(gameMap);
             }
 
+
         }
     }
 }

@@ -2,10 +2,7 @@ package main.utils;
 
 import main.Coordinates;
 import main.entity.Entity;
-import main.entity.Grass;
-import main.entity.Rabbit;
 import main.gameMap.GameMap;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

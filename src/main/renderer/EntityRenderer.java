@@ -3,7 +3,6 @@ package main.renderer;
 import main.entity.*;
 import main.utils.EntityEmoji;
 
-
 public class EntityRenderer {
     public String render(Entity entity) {
         if (entity instanceof Rabbit) {
