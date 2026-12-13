@@ -18,7 +18,8 @@ public class MainWithThreads {
             Simulation simulation = new Simulation(gameMap, entityFactory, entityRenderer, gameMapConsoleRenderer);
 
             SimulationController simulationController = new SimulationController(simulation);
-            UserInput userInput = new UserInput(simulationController);
+            UserMenu userMenu = new UserMenu();
+            UserInput userInput = new UserInput(simulationController,userMenu);
 
             Runnable userInputTask = userInput::readCommand;
             Runnable simulationControllerTask = simulationController::cycle;
