@@ -17,7 +17,7 @@ public class SpawnTreesAction implements Action {
         for (int placed = 0; placed < maxAmountTrees; placed++) {
             Coordinates treePosition = RandomCoordinatesGenerator.generate(gameMap);
             Entity tree = entityFactory.create(EntityType.TREE, treePosition);
-            gameMap.setUpEntity(treePosition, tree);
+            gameMap.addEntity(treePosition, tree);
         }
     }
 
