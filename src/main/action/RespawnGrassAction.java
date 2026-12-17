@@ -21,7 +21,7 @@ public class RespawnGrassAction implements Action {
             for (int respawned = 0; respawned < missingGrass; respawned++) {
                 Coordinates grassPosition = RandomCoordinatesGenerator.generate(gameMap);
                 Entity grass = entityFactory.create(EntityType.GRASS, grassPosition);
-                gameMap.setUpEntity(grassPosition, grass);
+                gameMap.addEntity(grassPosition, grass);
             }
 
         }
