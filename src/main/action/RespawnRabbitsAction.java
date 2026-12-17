@@ -4,7 +4,7 @@ import main.Coordinates;
 import main.entity.Entity;
 import main.entity.Rabbit;
 import main.factory.EntityFactory;
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 import main.utils.EntityType;
 import main.utils.GameMapUtils;
 import main.utils.RandomCoordinatesGenerator;
