@@ -14,7 +14,7 @@ public class GameMapUtils {
 
     public static void validate(GameMap gameMap, Coordinates coordinates) {
 
-        if (coordinates.row() >= 0 && coordinates.row() < gameMap.getRow() && coordinates.column() >= 0 && coordinates.column() < gameMap.getColumn()) {
+        if (coordinates.row() >= 0 && coordinates.row() < gameMap.getWidth() && coordinates.column() >= 0 && coordinates.column() < gameMap.getHeight()) {
             return;
         }
         throw new IllegalArgumentException(coordinates + " is out of bounds");
@@ -60,7 +60,7 @@ public class GameMapUtils {
     }
 
     public static int calculateMaxAmountEntity(GameMap gameMap, double density) {
-        return (int) (gameMap.getRow() * gameMap.getColumn() * density);
+        return (int) (gameMap.getWidth() * gameMap.getHeight() * density);
     }
 
     private static final List<Coordinates> COORDINATES_SHIFT =
@@ -81,7 +81,7 @@ public class GameMapUtils {
                     new Coordinates(-1, -1));
 
     private static boolean isInsideMap(GameMap gameMap, Coordinates neighbour) {
-        return neighbour.row() >= 0 && neighbour.row() < gameMap.getRow() && neighbour.column() >= 0 && neighbour.column() < gameMap.getColumn();
+        return neighbour.row() >= 0 && neighbour.row() < gameMap.getWidth() && neighbour.column() >= 0 && neighbour.column() < gameMap.getHeight();
     }
 
 }
