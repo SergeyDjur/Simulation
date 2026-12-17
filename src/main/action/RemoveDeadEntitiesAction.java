@@ -4,7 +4,7 @@ import main.Coordinates;
 import main.entity.Creature;
 import main.entity.Entity;
 import main.factory.EntityFactory;
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 import main.utils.EntitySettings;
 
 import java.util.Map;
