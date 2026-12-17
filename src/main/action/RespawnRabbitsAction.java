@@ -21,7 +21,7 @@ public class RespawnRabbitsAction implements Action {
             for (int respawned = 0; respawned < missingRabbits; respawned++) {
                 Coordinates rabbitPosition = RandomCoordinatesGenerator.generate(gameMap);
                 Entity rabbit = entityFactory.create(EntityType.RABBIT, rabbitPosition);
-                gameMap.setUpEntity(rabbitPosition, rabbit);
+                gameMap.addEntity(rabbitPosition, rabbit);
             }
         }
     }
