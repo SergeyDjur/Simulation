@@ -12,13 +12,13 @@ public abstract class Creature extends Entity {
     private Coordinates coordinates;
     protected final Class<? extends Entity> food;
     protected final int speed;
-    protected int HP;
+    protected int hp;
 
     public Creature(Coordinates coordinates, Class<? extends Entity> food, int speed) {
         this.coordinates = coordinates;
         this.food = food;
         this.speed = speed;
-        this.HP = EntitySettings.HEALTH;
+        this.hp = EntitySettings.HEALTH;
     }
 
     public void makeMove(GameMap gameMap) {
@@ -47,17 +47,17 @@ public abstract class Creature extends Entity {
         return coordinates;
     }
 
-    public int getHP() {
-        return HP;
+    public int getHp() {
+        return hp;
     }
 
     protected void takeDamage(int powerAttack) {
-        this.HP = Math.max(this.HP - powerAttack, EntitySettings.MIN_HEALTH);
+        this.hp = Math.max(this.hp - powerAttack, EntitySettings.MIN_HEALTH);
     }
 
     protected void increaseHP() {
-        if (this.HP < EntitySettings.HEALTH) {
-            this.HP++;
+        if (this.hp < EntitySettings.HEALTH) {
+            this.hp++;
         }
     }
 
