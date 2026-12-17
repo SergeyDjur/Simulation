@@ -1,6 +1,6 @@
 package main.entity;
 
-import main.utils.BFSPathFinder;
+import main.utils.BfsPathFinder;
 import main.Coordinates;
 import main.gamemap.GameMap;
 import main.utils.EntitySettings;
@@ -22,7 +22,7 @@ public abstract class Creature extends Entity {
     }
 
     public void makeMove(GameMap gameMap) {
-        List<Coordinates> path = BFSPathFinder.findPath(gameMap, this.coordinates, food);
+        List<Coordinates> path = BfsPathFinder.findPath(gameMap, this.coordinates, food);
 
         if (path.isEmpty()) {
             return;
