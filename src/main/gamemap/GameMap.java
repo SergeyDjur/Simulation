@@ -1,4 +1,4 @@
-package main.gameMap;
+package main.gamemap;
 
 import main.Coordinates;
 import main.entity.Entity;
