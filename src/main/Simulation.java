@@ -3,7 +3,7 @@ package main;
 import main.action.*;
 import main.action.Action;
 import main.factory.EntityFactory;
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
 import main.utils.SimulationSettings;
