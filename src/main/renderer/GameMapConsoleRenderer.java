@@ -7,9 +7,9 @@ import main.utils.EntityEmoji;
 
 public class GameMapConsoleRenderer {
     public void render(GameMap gameMap, EntityRenderer entityRenderer) {
-        for (int rowValue = 0; rowValue < gameMap.getRow(); rowValue++) {
+        for (int rowValue = 0; rowValue < gameMap.getWidth(); rowValue++) {
             StringBuilder line = new StringBuilder();
-            for (int columnValue = 0; columnValue < gameMap.getColumn(); columnValue++) {
+            for (int columnValue = 0; columnValue < gameMap.getHeight(); columnValue++) {
                 Coordinates gameMapPosition = new Coordinates(rowValue, columnValue);
                 Entity entity = gameMap.getEntity(gameMapPosition);
                 if (gameMap.isCoordinateEmpty(gameMapPosition)) {
