@@ -36,7 +36,7 @@ public class GameMapUtils {
 
     public static void makeMove(GameMap gameMap, Coordinates currentPosition, Coordinates nextPosition, Entity entity) {
         gameMap.removeEntity(currentPosition);
-        gameMap.setUpEntity(nextPosition, entity);
+        gameMap.addEntity(nextPosition, entity);
 
     }
 
