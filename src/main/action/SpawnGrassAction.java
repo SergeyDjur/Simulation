@@ -17,7 +17,7 @@ public class SpawnGrassAction implements Action {
         for (int spawned = 0; spawned < maxAmountGrass; spawned++) {
             Coordinates grassPosition = RandomCoordinatesGenerator.generate(gameMap);
             Entity grass = entityFactory.create(EntityType.GRASS, grassPosition);
-            gameMap.setUpEntity(grassPosition, grass);
+            gameMap.addEntity(grassPosition, grass);
         }
 
     }
