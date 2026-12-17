@@ -2,7 +2,7 @@ package main.utils;
 
 import main.Coordinates;
 import main.entity.Entity;
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
