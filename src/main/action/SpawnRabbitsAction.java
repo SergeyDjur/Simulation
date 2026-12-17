@@ -18,7 +18,7 @@ public class SpawnRabbitsAction implements Action {
         for (int spawned = 0; spawned < maxAmountRabbits; spawned++) {
             Coordinates rabbitPosition = RandomCoordinatesGenerator.generate(gameMap);
             Entity rabbit = entityFactory.create(EntityType.RABBIT, rabbitPosition);
-            gameMap.setUpEntity(rabbitPosition, rabbit);
+            gameMap.addEntity(rabbitPosition, rabbit);
         }
 
     }
