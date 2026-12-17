@@ -2,7 +2,7 @@ package main;
 
 import main.factory.EntityFactory;
 import main.factory.GameMapFactory;
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 import main.renderer.EntityRenderer;
 import main.renderer.GameMapConsoleRenderer;
 
