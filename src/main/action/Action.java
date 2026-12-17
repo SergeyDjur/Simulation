@@ -1,7 +1,7 @@
 package main.action;
 
 import main.factory.EntityFactory;
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 
 public interface Action {
     void execute(GameMap gameMap, EntityFactory entityFactory);
