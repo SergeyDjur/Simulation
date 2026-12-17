@@ -7,13 +7,13 @@ import main.utils.GameMapUtils;
 import java.util.*;
 
 public class GameMap {
-    private final int row;
-    private final int column;
+    private final int width;
+    private final int height;
     private final Map<Coordinates, Entity> entities = new HashMap<>();
 
     public GameMap(int row, int column) {
-        this.row = row;
-        this.column = column;
+        this.width = row;
+        this.height = column;
     }
 
     public void setUpEntity(Coordinates coordinates, Entity entity) {
@@ -44,11 +44,11 @@ public class GameMap {
     }
 
 
-    public int getRow() {
-        return row;
+    public int getWidth() {
+        return width;
     }
 
-    public int getColumn() {
-        return column;
+    public int getHeight() {
+        return height;
     }
 }
