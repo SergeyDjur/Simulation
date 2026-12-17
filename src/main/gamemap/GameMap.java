@@ -16,7 +16,7 @@ public class GameMap {
         this.height = column;
     }
 
-    public void setUpEntity(Coordinates coordinates, Entity entity) {
+    public void addEntity(Coordinates coordinates, Entity entity) {
         GameMapUtils.validate(this, coordinates);
         if (isCoordinateEmpty(coordinates)) {
             entities.put(coordinates, entity);
