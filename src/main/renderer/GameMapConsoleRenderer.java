@@ -2,7 +2,7 @@ package main.renderer;
 
 import main.Coordinates;
 import main.entity.Entity;
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 import main.utils.EntityEmoji;
 
 public class GameMapConsoleRenderer {
