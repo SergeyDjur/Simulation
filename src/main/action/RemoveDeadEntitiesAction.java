@@ -16,7 +16,7 @@ public class RemoveDeadEntitiesAction implements Action {
         for (Map.Entry<Coordinates, Entity> entry : allEntities.entrySet()) {
             Entity entity = entry.getValue();
             if (entity instanceof Creature creature) {
-                int hp = creature.getHP();
+                int hp = creature.getHp();
                 if (isDead(hp)) {
                     gameMap.removeEntity(creature.getCoordinates());
                 }
