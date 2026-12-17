@@ -6,8 +6,8 @@ import main.gamemap.GameMap;
 
 import java.util.*;
 
-public class BFSPathFinder {
-    private BFSPathFinder() {
+public class BfsPathFinder {
+    private BfsPathFinder() {
 
     }
 
