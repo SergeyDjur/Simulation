@@ -1,6 +1,6 @@
 package main.factory;
 
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 
 public class GameMapFactory {
     public GameMap create(int row, int column) {
