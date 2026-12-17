@@ -1,7 +1,7 @@
 package main.entity;
 
 import main.Coordinates;
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 import main.utils.EntitySettings;
 
 public class Fox extends Predator {
