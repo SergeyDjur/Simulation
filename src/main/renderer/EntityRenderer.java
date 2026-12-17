@@ -6,20 +6,20 @@ import main.utils.EntityEmoji;
 public class EntityRenderer {
     public String render(Entity entity) {
         if (entity instanceof Rabbit) {
-            return EntityEmoji.rabbitEmoji;
+            return EntityEmoji.RABBIT_EMOJI;
         }
         if (entity instanceof Fox) {
-            return EntityEmoji.foxEmoji;
+            return EntityEmoji.FOX_EMOJI;
         }
         if (entity instanceof Grass) {
-            return EntityEmoji.grassEmoji;
+            return EntityEmoji.GRASS_EMOJI;
         }
         if (entity instanceof Rock) {
-            return EntityEmoji.rockEmoji;
+            return EntityEmoji.ROCK_EMOJI;
         }
         if (entity instanceof Tree) {
-            return EntityEmoji.treeEmoji;
+            return EntityEmoji.TREE_EMOJI;
         }
-        return EntityEmoji.emptySpaceEmoji;
+        return EntityEmoji.EMPTY_SPACE_EMOJI;
     }
 }
