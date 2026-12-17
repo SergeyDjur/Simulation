@@ -13,7 +13,7 @@ public class GameMapConsoleRenderer {
                 Coordinates gameMapPosition = new Coordinates(rowValue, columnValue);
                 Entity entity = gameMap.getEntity(gameMapPosition);
                 if (gameMap.isCoordinateEmpty(gameMapPosition)) {
-                    line.append(EntityEmoji.emptySpaceEmoji);
+                    line.append(EntityEmoji.EMPTY_SPACE_EMOJI);
                 } else {
                     line.append(entityRenderer.render(entity));
                 }
