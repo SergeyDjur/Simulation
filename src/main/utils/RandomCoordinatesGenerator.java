@@ -1,7 +1,7 @@
 package main.utils;
 
 import main.Coordinates;
-import main.gameMap.GameMap;
+import main.gamemap.GameMap;
 
 import java.util.Random;
 
