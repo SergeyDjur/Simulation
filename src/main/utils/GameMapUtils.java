@@ -12,15 +12,6 @@ public class GameMapUtils {
 
     }
 
-    public static void validate(GameMap gameMap, Coordinates coordinates) {
-
-        if (coordinates.row() >= 0 && coordinates.row() < gameMap.getWidth() && coordinates.column() >= 0 && coordinates.column() < gameMap.getHeight()) {
-            return;
-        }
-        throw new IllegalArgumentException(coordinates + " is out of bounds");
-    }
-
-
     public static List<Coordinates> getNeighbours(GameMap gameMap, Coordinates exploringCell) {
         List<Coordinates> neighbours = new ArrayList<>();
         for (Coordinates shift : COORDINATES_SHIFT) {
