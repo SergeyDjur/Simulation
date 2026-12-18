@@ -19,7 +19,7 @@ public class RespawnRabbitsAction implements Action {
 
         if (GameMapUtils.isLessMinAmountEntity(gameMap, Rabbit.class, SimulationSettings.MIN_AMOUNT_RABBITS)) {
             for (int respawned = 0; respawned < missingRabbits; respawned++) {
-                Coordinates rabbitPosition = RandomCoordinatesGenerator.generate(gameMap);
+                Coordinates rabbitPosition = GameMapUtils.generate(gameMap);
                 Entity rabbit = entityFactory.create(EntityType.RABBIT, rabbitPosition);
                 gameMap.addEntity(rabbitPosition, rabbit);
             }
