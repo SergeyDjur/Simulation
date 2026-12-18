@@ -15,7 +15,7 @@ public class SpawnGrassAction implements Action {
 
         int maxAmountGrass = GameMapUtils.calculateMaxAmountEntity(gameMap, SimulationSettings.MAX_GRASS_DENSITY);
         for (int spawned = 0; spawned < maxAmountGrass; spawned++) {
-            Coordinates grassPosition = RandomCoordinatesGenerator.generate(gameMap);
+            Coordinates grassPosition = GameMapUtils.generate(gameMap);
             Entity grass = entityFactory.create(EntityType.GRASS, grassPosition);
             gameMap.addEntity(grassPosition, grass);
         }
