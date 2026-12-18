@@ -57,7 +57,7 @@ public final class GameMapUtils {
     public static int calculateMaxAmountEntity(GameMap gameMap, double density) {
         return (int) (gameMap.getWidth() * gameMap.getHeight() * density);
     }
-    
+
     public static Coordinates generate(GameMap gameMap) {
         int rowPosition = random.nextInt(gameMap.getWidth());
         int columnPosition = random.nextInt(gameMap.getHeight());
