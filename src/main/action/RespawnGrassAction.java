@@ -19,7 +19,7 @@ public class RespawnGrassAction implements Action {
 
         if (GameMapUtils.isLessMinAmountEntity(gameMap, Grass.class, SimulationSettings.MIN_AMOUNT_GRASS)) {
             for (int respawned = 0; respawned < missingGrass; respawned++) {
-                Coordinates grassPosition = RandomCoordinatesGenerator.generate(gameMap);
+                Coordinates grassPosition = GameMapUtils.generate(gameMap);
                 Entity grass = entityFactory.create(EntityType.GRASS, grassPosition);
                 gameMap.addEntity(grassPosition, grass);
             }
