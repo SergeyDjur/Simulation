@@ -6,7 +6,6 @@ import main.factory.EntityFactory;
 import main.gamemap.GameMap;
 import main.utils.EntityType;
 import main.utils.GameMapUtils;
-import main.utils.RandomCoordinatesGenerator;
 import main.utils.SimulationSettings;
 
 public class SpawnGrassAction implements Action {
