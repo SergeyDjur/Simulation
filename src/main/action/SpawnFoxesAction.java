@@ -15,7 +15,7 @@ public class SpawnFoxesAction implements Action {
         int maxAmountFoxes = GameMapUtils.calculateMaxAmountEntity(gameMap, SimulationSettings.MAX_FOXES_DENSITY);
 
         for (int placed = 0; placed < maxAmountFoxes; placed++) {
-            Coordinates foxPosition = RandomCoordinatesGenerator.generate(gameMap);
+            Coordinates foxPosition = GameMapUtils.generate(gameMap);
             Entity fox = entityFactory.create(EntityType.FOX, foxPosition);
             gameMap.addEntity(foxPosition, fox);
         }
