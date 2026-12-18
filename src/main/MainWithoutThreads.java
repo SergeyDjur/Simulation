@@ -11,9 +11,9 @@ public class MainWithoutThreads {
         GameMapFactory gameMapFactory = new GameMapFactory();
         GameMap gameMap = gameMapFactory.create(15, 15);
         EntityFactory entityFactory = new EntityFactory();
-        SpriteProvider entityRenderer = new SpriteProvider();
+        SpriteProvider spriteProvider = new SpriteProvider();
         GameMapConsoleRenderer gameMapConsoleRenderer = new GameMapConsoleRenderer();
-        Simulation simulation = new Simulation(gameMap, entityFactory, entityRenderer, gameMapConsoleRenderer);
+        Simulation simulation = new Simulation(gameMap, entityFactory, spriteProvider, gameMapConsoleRenderer);
         simulation.startSimulation();
     }
 
