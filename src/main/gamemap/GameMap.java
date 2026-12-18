@@ -5,7 +5,7 @@ import main.entity.Entity;
 
 import java.util.*;
 
-public final class GameMap {
+public class GameMap {
     private final int width;
     private final int height;
     private final Map<Coordinates, Entity> entities = new HashMap<>();
