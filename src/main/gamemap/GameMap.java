@@ -17,7 +17,7 @@ public class GameMap {
     }
 
     public void addEntity(Coordinates coordinates, Entity entity) {
-        GameMapUtils.validate(this, coordinates);
+        validate(coordinates);
         if (isCoordinateEmpty(coordinates)) {
             entities.put(coordinates, entity);
 
@@ -25,17 +25,17 @@ public class GameMap {
     }
 
     public boolean isCoordinateEmpty(Coordinates coordinates) {
-        GameMapUtils.validate(this, coordinates);
+        validate(coordinates);
         return !entities.containsKey(coordinates);
     }
 
     public Entity getEntity(Coordinates coordinates) {
-        GameMapUtils.validate(this, coordinates);
+        validate(coordinates);
         return entities.get(coordinates);
     }
 
     public void removeEntity(Coordinates coordinates) {
-        GameMapUtils.validate(this, coordinates);
+        validate(coordinates);
         entities.remove(coordinates);
     }
 
@@ -50,5 +50,13 @@ public class GameMap {
 
     public int getHeight() {
         return height;
+    }
+
+    private void validate(Coordinates coordinates) {
+
+        if (coordinates.row() >= 0 && coordinates.row() < this.width && coordinates.column() >= 0 && coordinates.column() < this.height) {
+            return;
+        }
+        throw new IllegalArgumentException(coordinates + " is out of bounds");
     }
 }
