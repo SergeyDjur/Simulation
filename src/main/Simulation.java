@@ -35,7 +35,7 @@ public class Simulation {
         gameMapConsoleRenderer.render(gameMap, entityRenderer);
         System.out.println();
         turnsAmount++;
-        System.out.printf("amount of turns %d%n", turnsAmount);
+        System.out.println(turnsAmount);
         sleep();
     }
 
