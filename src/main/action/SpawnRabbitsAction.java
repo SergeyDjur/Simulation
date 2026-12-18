@@ -16,7 +16,7 @@ public class SpawnRabbitsAction implements Action {
 
         int maxAmountRabbits = GameMapUtils.calculateMaxAmountEntity(gameMap, SimulationSettings.MAX_RABBITS_DENSITY);
         for (int spawned = 0; spawned < maxAmountRabbits; spawned++) {
-            Coordinates rabbitPosition = RandomCoordinatesGenerator.generate(gameMap);
+            Coordinates rabbitPosition = GameMapUtils.generate(gameMap);
             Entity rabbit = entityFactory.create(EntityType.RABBIT, rabbitPosition);
             gameMap.addEntity(rabbitPosition, rabbit);
         }
