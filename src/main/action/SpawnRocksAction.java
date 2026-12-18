@@ -16,7 +16,7 @@ public class SpawnRocksAction implements Action {
         int maxAmountRocks = GameMapUtils.calculateMaxAmountEntity(gameMap, SimulationSettings.MAX_ROCKS_DENSITY);
 
         for (int placed = 0; placed < maxAmountRocks; placed++) {
-            Coordinates rockPosition = RandomCoordinatesGenerator.generate(gameMap);
+            Coordinates rockPosition = GameMapUtils.generate(gameMap);
             Entity rock = entityFactory.create(EntityType.ROCK, rockPosition);
             gameMap.addEntity(rockPosition, rock);
         }
