@@ -4,7 +4,7 @@ import main.action.*;
 import main.action.Action;
 import main.factory.EntityFactory;
 import main.gamemap.GameMap;
-import main.renderer.EntityRenderer;
+import main.renderer.SpriteProvider;
 import main.renderer.GameMapConsoleRenderer;
 import main.utils.SimulationSettings;
 
@@ -14,13 +14,13 @@ public class Simulation {
 
     private final GameMap gameMap;
     private final EntityFactory entityFactory;
-    private final EntityRenderer entityRenderer;
+    private final SpriteProvider entityRenderer;
     private final GameMapConsoleRenderer gameMapConsoleRenderer;
     private int turnsAmount = 0;
     private final List<Action> initActions;
     private final List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
 
-    public Simulation(GameMap gameMap, EntityFactory entityFactory, EntityRenderer entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
+    public Simulation(GameMap gameMap, EntityFactory entityFactory, SpriteProvider entityRenderer, GameMapConsoleRenderer gameMapConsoleRenderer) {
         this.gameMap = gameMap;
         this.entityFactory = entityFactory;
         this.entityRenderer = entityRenderer;
