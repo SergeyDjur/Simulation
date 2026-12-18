@@ -3,7 +3,7 @@ package main;
 import main.factory.EntityFactory;
 import main.factory.GameMapFactory;
 import main.gamemap.GameMap;
-import main.renderer.EntityRenderer;
+import main.renderer.SpriteProvider;
 import main.renderer.GameMapConsoleRenderer;
 
 public class MainWithThreads {
@@ -13,7 +13,7 @@ public class MainWithThreads {
             GameMapFactory gameMapFactory = new GameMapFactory();
             GameMap gameMap = gameMapFactory.create(15, 15);
             EntityFactory entityFactory = new EntityFactory();
-            EntityRenderer entityRenderer = new EntityRenderer();
+            SpriteProvider entityRenderer = new SpriteProvider();
             GameMapConsoleRenderer gameMapConsoleRenderer = new GameMapConsoleRenderer();
             Simulation simulation = new Simulation(gameMap, entityFactory, entityRenderer, gameMapConsoleRenderer);
 
