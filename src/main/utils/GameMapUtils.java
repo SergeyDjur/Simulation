@@ -3,11 +3,15 @@ package main.utils;
 import main.Coordinates;
 import main.entity.Entity;
 import main.gamemap.GameMap;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
-public class GameMapUtils {
+public final class GameMapUtils {
+    private static final Random random = new Random();
+
     private GameMapUtils() {
 
     }
@@ -52,6 +56,13 @@ public class GameMapUtils {
 
     public static int calculateMaxAmountEntity(GameMap gameMap, double density) {
         return (int) (gameMap.getWidth() * gameMap.getHeight() * density);
+    }
+    
+    public static Coordinates generate(GameMap gameMap) {
+        int rowPosition = random.nextInt(gameMap.getWidth());
+        int columnPosition = random.nextInt(gameMap.getHeight());
+        return new Coordinates(rowPosition, columnPosition);
+
     }
 
     private static final List<Coordinates> COORDINATES_SHIFT =
