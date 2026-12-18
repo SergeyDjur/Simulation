@@ -2,11 +2,10 @@ package main.gamemap;
 
 import main.Coordinates;
 import main.entity.Entity;
-import main.utils.GameMapUtils;
 
 import java.util.*;
 
-public class GameMap {
+public final class GameMap {
     private final int width;
     private final int height;
     private final Map<Coordinates, Entity> entities = new HashMap<>();
