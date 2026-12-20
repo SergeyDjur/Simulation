@@ -11,7 +11,7 @@ public class BfsPathFinder {
 
     }
 
-    public static List<Coordinates> findPath(GameMap gameMap, Coordinates currentPosition, Class<? extends Entity> targetEntity) {
+    public static List<Coordinates> find(GameMap gameMap, Coordinates currentPosition, Class<? extends Entity> targetEntity) {
 
         Queue<Coordinates> exploringCells = new ArrayDeque<>();
         Set<Coordinates> exploredCells = new HashSet<>();
