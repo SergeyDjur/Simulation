@@ -35,7 +35,7 @@ public final class GameMapUtils {
 
     }
 
-    public static int calculateRestEntity(GameMap gameMap, Class<? extends Entity> targetType) {
+    public static int countEntities(GameMap gameMap, Class<? extends Entity> targetType) {
         Map<Coordinates, Entity> entities = gameMap.getEntities();
         int rest = 0;
         for (Map.Entry<Coordinates, Entity> entry : entities.entrySet()) {
@@ -50,7 +50,7 @@ public final class GameMapUtils {
 
     public static boolean isLessMinAmountEntity(GameMap gameMap, Class<? extends Entity> entity, int minAmountEntity) {
 
-        int restEntity = calculateRestEntity(gameMap, entity);
+        int restEntity = countEntities(gameMap, entity);
         return restEntity <= minAmountEntity;
     }
 
