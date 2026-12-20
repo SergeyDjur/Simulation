@@ -1,27 +1,11 @@
 package main.entity;
 
 import main.Coordinates;
-import main.gamemap.GameMap;
 import main.utils.EntitySettings;
 
 public class Fox extends Predator {
 
-
     public Fox(Coordinates coordinates) {
         super(coordinates, EntitySettings.FOX_SPEED, EntitySettings.FOX_POWER_ATTACK);
     }
-
-    @Override
-    protected void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition) {
-
-        Entity entity = gameMap.getEntity(targetPosition);
-        if (entity instanceof Creature target) {
-            if (food.isInstance(target)) {
-                target.takeDamage(powerAttack);
-            }
-        }
-
-
-    }
-
 }
