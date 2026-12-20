@@ -13,7 +13,7 @@ public class RespawnGrassAction implements Action {
     @Override
     public void execute(GameMap gameMap, EntityFactory entityFactory) {
         int maxAmountGrass = GameMapUtils.calculateMaxAmountEntity(gameMap, SimulationSettings.MAX_GRASS_DENSITY);
-        int restGrass = GameMapUtils.calculateRestEntity(gameMap, Grass.class);
+        int restGrass = GameMapUtils.countEntities(gameMap, Grass.class);
         int missingGrass = maxAmountGrass - restGrass;
 
         if (GameMapUtils.isLessMinAmountEntity(gameMap, Grass.class, SimulationSettings.MIN_AMOUNT_GRASS)) {
