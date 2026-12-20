@@ -13,7 +13,7 @@ public class RespawnRabbitsAction implements Action {
     @Override
     public void execute(GameMap gameMap, EntityFactory entityFactory) {
         int maxAmountRabbits = GameMapUtils.calculateMaxAmountEntity(gameMap, SimulationSettings.MAX_RABBITS_DENSITY);
-        int restRabbits = GameMapUtils.calculateRestEntity(gameMap, Rabbit.class);
+        int restRabbits = GameMapUtils.countEntities(gameMap, Rabbit.class);
         int missingRabbits = maxAmountRabbits - restRabbits;
 
         if (GameMapUtils.isLessMinAmountEntity(gameMap, Rabbit.class, SimulationSettings.MIN_AMOUNT_RABBITS)) {
