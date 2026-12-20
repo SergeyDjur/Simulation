@@ -51,8 +51,8 @@ public abstract class Creature extends Entity {
         return hp;
     }
 
-    protected void takeDamage(int powerAttack) {
-        this.hp = Math.max(this.hp - powerAttack, EntitySettings.MIN_HEALTH);
+    protected void takeDamage(int damage) {
+        this.hp = Math.max(this.hp - damage, EntitySettings.MIN_HEALTH);
     }
 
     protected void increaseHP() {
