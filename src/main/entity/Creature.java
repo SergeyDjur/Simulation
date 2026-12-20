@@ -22,7 +22,7 @@ public abstract class Creature extends Entity {
     }
 
     public void makeMove(GameMap gameMap) {
-        List<Coordinates> path = BfsPathFinder.findPath(gameMap, this.coordinates, food);
+        List<Coordinates> path = BfsPathFinder.find(gameMap, this.coordinates, food);
 
         if (path.isEmpty()) {
             return;
