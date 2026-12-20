@@ -28,9 +28,9 @@ public abstract class Creature extends Entity {
             return;
         }
         
-        int amountSteps = Math.min(this.speed, path.size());
+        int stepCount = Math.min(this.speed, path.size());
 
-        for (int i = 0; i < amountSteps; i++) {
+        for (int i = 0; i < stepCount; i++) {
             Coordinates nextPosition = path.get(i);
             if (!gameMap.isCoordinateEmpty(nextPosition)) {
                 interact(gameMap, this.coordinates, nextPosition);
