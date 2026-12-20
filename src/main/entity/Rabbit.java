@@ -1,7 +1,6 @@
 package main.entity;
 
 import main.Coordinates;
-import main.gamemap.GameMap;
 
 import main.utils.EntitySettings;
 
@@ -11,17 +10,6 @@ public class Rabbit extends Herbivore {
         super(coordinates, EntitySettings.RABBIT_SPEED);
     }
 
-    @Override
-    protected void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition) {
-
-        Entity target = gameMap.getEntity(targetPosition);
-
-        if (food.isInstance(target)) {
-            gameMap.removeEntity(targetPosition);
-            increaseHP();
-        }
-
-    }
 
 
 }
