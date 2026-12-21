@@ -1,6 +1,5 @@
 package main;
 
-import main.factory.EntityFactory;
 import main.gamemap.GameMap;
 import main.renderer.ConsoleSpriteProvider;
 import main.renderer.GameMapConsoleRenderer;
@@ -13,14 +12,13 @@ public class MainWithThreads {
         try {
 
             GameMap gameMap = new GameMap(15, 15);
-            EntityFactory entityFactory = new EntityFactory();
             SpriteProvider spriteProvider = new ConsoleSpriteProvider();
-            Renderer render = new GameMapConsoleRenderer(spriteProvider);
-            Simulation simulation = new Simulation(gameMap, entityFactory, render);
+            Renderer renderer = new GameMapConsoleRenderer(spriteProvider);
+            Simulation simulation = new Simulation(gameMap, renderer);
 
             SimulationController simulationController = new SimulationController(simulation);
             UserMenu userMenu = new UserMenu(simulationController);
-            
+
             Runnable userInputTask = userMenu::readCommand;
             Runnable simulationControllerTask = simulationController::cycle;
             Thread userInputThread = new Thread(userInputTask);
