@@ -18,10 +18,10 @@ public class Simulation {
     private final List<Action> initActions;
     private final List<Action> turnActions;
 
-    public Simulation(GameMap gameMap, EntityFactory entityFactory, Renderer render) {
+    public Simulation(GameMap gameMap, Renderer renderer) {
         this.gameMap = gameMap;
-        this.entityFactory = entityFactory;
-        this.renderer = render;
+        this.entityFactory = new EntityFactory();
+        this.renderer = renderer;
         this.initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
         this.turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
         executeActions(initActions);
