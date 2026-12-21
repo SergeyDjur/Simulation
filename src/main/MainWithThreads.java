@@ -5,6 +5,7 @@ import main.factory.GameMapFactory;
 import main.gamemap.GameMap;
 import main.renderer.ConsoleSpriteProvider;
 import main.renderer.GameMapConsoleRenderer;
+import main.renderer.Renderer;
 import main.renderer.SpriteProvider;
 
 public class MainWithThreads {
@@ -15,8 +16,8 @@ public class MainWithThreads {
             GameMap gameMap = gameMapFactory.create(15, 15);
             EntityFactory entityFactory = new EntityFactory();
             SpriteProvider spriteProvider = new ConsoleSpriteProvider();
-            GameMapConsoleRenderer gameMapConsoleRenderer = new GameMapConsoleRenderer(spriteProvider);
-            Simulation simulation = new Simulation(gameMap, entityFactory, gameMapConsoleRenderer);
+            Renderer render = new GameMapConsoleRenderer(spriteProvider);
+            Simulation simulation = new Simulation(gameMap, entityFactory, render);
 
             SimulationController simulationController = new SimulationController(simulation);
             UserMenu userMenu = new UserMenu();
