@@ -2,7 +2,7 @@ package main.renderer;
 
 import main.entity.*;
 
-public class SpriteProvider {
+public class ConsoleSpriteProvider implements SpriteProvider {
     private static final String RABBIT_EMOJI = "\uD83D\uDC07";
     private static final String FOX_EMOJI = "\uD83E\uDD8A";
     private static final String GRASS_EMOJI = "\uD83C\uDF3F";
