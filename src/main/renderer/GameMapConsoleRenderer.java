@@ -4,7 +4,7 @@ import main.Coordinates;
 import main.entity.Entity;
 import main.gamemap.GameMap;
 
-public class GameMapConsoleRenderer {
+public class GameMapConsoleRenderer implements Renderer {
     private static final String EMPTY_SPACE_EMOJI = "\uD83D\uDFEB";
     private final SpriteProvider spriteProvider;
 
@@ -12,6 +12,7 @@ public class GameMapConsoleRenderer {
         this.spriteProvider = spriteProvider;
     }
 
+    @Override
     public void render(GameMap gameMap) {
         for (int rowValue = 0; rowValue < gameMap.getWidth(); rowValue++) {
             StringBuilder line = new StringBuilder();
