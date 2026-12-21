@@ -6,8 +6,13 @@ import main.gamemap.GameMap;
 
 public class GameMapConsoleRenderer {
     private static final String EMPTY_SPACE_EMOJI = "\uD83D\uDFEB";
+    private final SpriteProvider spriteProvider;
 
-    public void render(GameMap gameMap, SpriteProvider spriteProvider) {
+    public GameMapConsoleRenderer(SpriteProvider spriteProvider) {
+        this.spriteProvider = spriteProvider;
+    }
+
+    public void render(GameMap gameMap) {
         for (int rowValue = 0; rowValue < gameMap.getWidth(); rowValue++) {
             StringBuilder line = new StringBuilder();
             for (int columnValue = 0; columnValue < gameMap.getHeight(); columnValue++) {
