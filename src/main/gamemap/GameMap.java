@@ -13,6 +13,9 @@ public class GameMap {
     public GameMap(int row, int column) {
         this.width = row;
         this.height = column;
+        if (row < 0 || column < 0) {
+            throw new IllegalArgumentException("row value or column value must be more than zero");
+        }
     }
 
     public void addEntity(Coordinates coordinates, Entity entity) {
