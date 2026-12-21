@@ -9,6 +9,7 @@ public class ConsoleSpriteProvider implements SpriteProvider {
     private static final String ROCK_EMOJI = "⛰\uFE0F";
     private static final String TREE_EMOJI = "\uD83C\uDF33";
 
+    @Override
     public String get(Entity entity) {
         if (entity instanceof Rabbit) {
             return RABBIT_EMOJI;
