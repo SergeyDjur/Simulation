@@ -4,7 +4,7 @@ import main.action.*;
 import main.action.Action;
 import main.factory.EntityFactory;
 import main.gamemap.GameMap;
-import main.renderer.GameMapConsoleRenderer;
+import main.renderer.Renderer;
 import main.utils.SimulationSettings;
 
 import java.util.List;
@@ -13,15 +13,16 @@ public class Simulation {
 
     private final GameMap gameMap;
     private final EntityFactory entityFactory;
-    private final GameMapConsoleRenderer gameMapConsoleRenderer;
+    private final Renderer renderer;
     private int turnsAmount = 0;
     private final List<Action> initActions;
     private final List<Action> turnActions = List.of(new MoveAllCreaturesAction(), new RemoveDeadEntitiesAction(), new RespawnGrassAction(), new RespawnRabbitsAction());
 
-    public Simulation(GameMap gameMap, EntityFactory entityFactory, GameMapConsoleRenderer gameMapConsoleRenderer) {
+    public Simulation(GameMap gameMap, EntityFactory entityFactory, Renderer render) {
         this.gameMap = gameMap;
         this.entityFactory = entityFactory;
-        this.gameMapConsoleRenderer = gameMapConsoleRenderer;
+        this.renderer = render;
+
 
         this.initActions = List.of(new SpawnRabbitsAction(), new SpawnGrassAction(), new SpawnFoxesAction(), new SpawnRocksAction(), new SpawnTreesAction());
         executeActions(initActions);
@@ -29,7 +30,7 @@ public class Simulation {
 
     public void nextTurn() {
         executeActions(turnActions);
-        gameMapConsoleRenderer.render(gameMap);
+        renderer.render(gameMap);
         System.out.println();
         turnsAmount++;
         System.out.println(turnsAmount);
