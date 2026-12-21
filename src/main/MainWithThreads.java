@@ -3,8 +3,9 @@ package main;
 import main.factory.EntityFactory;
 import main.factory.GameMapFactory;
 import main.gamemap.GameMap;
-import main.renderer.SpriteProvider;
+import main.renderer.ConsoleSpriteProvider;
 import main.renderer.GameMapConsoleRenderer;
+import main.renderer.SpriteProvider;
 
 public class MainWithThreads {
 
@@ -13,13 +14,13 @@ public class MainWithThreads {
             GameMapFactory gameMapFactory = new GameMapFactory();
             GameMap gameMap = gameMapFactory.create(15, 15);
             EntityFactory entityFactory = new EntityFactory();
-            SpriteProvider spriteProvider = new SpriteProvider();
-            GameMapConsoleRenderer gameMapConsoleRenderer = new GameMapConsoleRenderer();
-            Simulation simulation = new Simulation(gameMap, entityFactory, spriteProvider, gameMapConsoleRenderer);
+            SpriteProvider spriteProvider = new ConsoleSpriteProvider();
+            GameMapConsoleRenderer gameMapConsoleRenderer = new GameMapConsoleRenderer(spriteProvider);
+            Simulation simulation = new Simulation(gameMap, entityFactory, gameMapConsoleRenderer);
 
             SimulationController simulationController = new SimulationController(simulation);
             UserMenu userMenu = new UserMenu();
-            UserInput userInput = new UserInput(simulationController,userMenu);
+            UserInput userInput = new UserInput(simulationController, userMenu);
 
             Runnable userInputTask = userInput::readCommand;
             Runnable simulationControllerTask = simulationController::cycle;
@@ -32,6 +33,6 @@ public class MainWithThreads {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-        
+
     }
 }
