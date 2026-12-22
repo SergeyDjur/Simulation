@@ -27,7 +27,7 @@ public abstract class Creature extends Entity {
         if (path.isEmpty()) {
             return;
         }
-        
+
         int stepCount = Math.min(this.speed, path.size());
 
         for (int i = 0; i < stepCount; i++) {
@@ -49,6 +49,10 @@ public abstract class Creature extends Entity {
 
     public int getHp() {
         return hp;
+    }
+
+    public boolean isDead(int hp) {
+        return hp <= EntitySettings.MIN_HEALTH;
     }
 
     protected void takeDamage(int damage) {
