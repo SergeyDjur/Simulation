@@ -2,14 +2,13 @@ package main.entity;
 
 import main.Coordinates;
 
-import main.utils.EntitySettings;
-
 public class Rabbit extends Herbivore {
 
+    private static final int RABBIT_SPEED = 3;
+
     public Rabbit(Coordinates coordinates) {
-        super(coordinates, EntitySettings.RABBIT_SPEED);
+
+        super(coordinates, RABBIT_SPEED);
     }
-
-
 
 }
