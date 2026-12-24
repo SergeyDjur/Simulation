@@ -3,7 +3,6 @@ package main.entity;
 import main.utils.BfsPathFinder;
 import main.Coordinates;
 import main.gamemap.GameMap;
-import main.utils.EntitySettings;
 
 import java.util.List;
 
@@ -11,13 +10,13 @@ public abstract class Creature extends Entity {
     private Coordinates coordinates;
     protected final Class<? extends Entity> food;
     protected final int speed;
-    protected int hp;
+    protected int health = 100;
+    public static final int MIN_HEALTH = 0;
 
     public Creature(Coordinates coordinates, Class<? extends Entity> food, int speed) {
         this.coordinates = coordinates;
         this.food = food;
         this.speed = speed;
-        this.hp = EntitySettings.HEALTH;
     }
 
     public void makeMove(GameMap gameMap) {
@@ -47,22 +46,20 @@ public abstract class Creature extends Entity {
         return coordinates;
     }
 
-    public int getHp() {
-        return hp;
+    public int getHealth() {
+        return health;
     }
 
     public boolean isDead(int hp) {
-        return hp <= EntitySettings.MIN_HEALTH;
+        return hp <= MIN_HEALTH;
     }
 
     protected void takeDamage(int damage) {
-        this.hp = Math.max(this.hp - damage, EntitySettings.MIN_HEALTH);
+        this.health = Math.max(this.health - damage, MIN_HEALTH);
     }
 
     protected void increaseHP() {
-        if (this.hp < EntitySettings.HEALTH) {
-            this.hp++;
-        }
+        this.health++;
     }
 
     protected abstract void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition);
