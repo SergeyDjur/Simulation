@@ -16,11 +16,11 @@ public class MainWithThreads {
             Renderer renderer = new GameMapConsoleRenderer(spriteProvider);
             Simulation simulation = new Simulation(gameMap, renderer);
 
-            SimulationController simulationController = new SimulationController(simulation);
-            UserMenu userMenu = new UserMenu(simulationController);
+            SimulationRunner simulationRunner = new SimulationRunner(simulation);
+            UserMenu userMenu = new UserMenu(simulationRunner);
 
             Runnable userInputTask = userMenu::readCommand;
-            Runnable simulationControllerTask = simulationController::cycle;
+            Runnable simulationControllerTask = simulationRunner::cycle;
             Thread userInputThread = new Thread(userInputTask);
             Thread simulationControllerThread = new Thread(simulationControllerTask);
             userInputThread.start();
