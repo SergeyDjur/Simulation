@@ -6,13 +6,13 @@ import java.util.Scanner;
 
 public class UserMenu {
     private final Scanner scanner;
-    private final SimulationController simulationController;
+    private final SimulationRunner simulationRunner;
     private boolean isWorking = true;
 
-    public UserMenu(SimulationController simulationController) {
+    public UserMenu(SimulationRunner simulationRunner) {
         this.scanner = new Scanner(System.in);
 
-        this.simulationController = simulationController;
+        this.simulationRunner = simulationRunner;
     }
 
 
@@ -34,14 +34,14 @@ public class UserMenu {
             }
             if (command.equalsIgnoreCase(UserCommands.QUIT_COMMAND)) {
                 isWorking = false;
-                simulationController.stop();
+                simulationRunner.stop();
                 scanner.close();
             } else if (command.equalsIgnoreCase(UserCommands.NEXT_TURN_COMMAND)) {
-                simulationController.nextTurn();
+                simulationRunner.nextTurn();
             } else if (command.equalsIgnoreCase(UserCommands.PAUSE_COMMAND)) {
-                simulationController.setOnPause();
+                simulationRunner.setOnPause();
             } else if (command.equalsIgnoreCase(UserCommands.RUN_COMMAND)) {
-                simulationController.resume();
+                simulationRunner.resume();
             } else {
                 System.out.println("unknown command");
             }
