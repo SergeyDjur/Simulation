@@ -3,9 +3,7 @@ package main.action;
 import main.Coordinates;
 import main.entity.Creature;
 import main.entity.Entity;
-import main.factory.EntityFactory;
 import main.gamemap.GameMap;
-import main.utils.EntitySettings;
 
 import java.util.Map;
 
