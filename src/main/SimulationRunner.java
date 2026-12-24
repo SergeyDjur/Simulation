@@ -1,12 +1,12 @@
 package main;
 
-public class SimulationController {
+public class SimulationRunner {
     private final Simulation simulation;
     private final Object monitor = new Object();
     private volatile boolean isRunning = true;
     private volatile boolean isPaused = true;
 
-    public SimulationController(Simulation simulation) {
+    public SimulationRunner(Simulation simulation) {
         this.simulation = simulation;
     }
 
