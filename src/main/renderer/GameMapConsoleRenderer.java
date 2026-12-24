@@ -14,10 +14,10 @@ public class GameMapConsoleRenderer implements Renderer {
 
     @Override
     public void render(GameMap gameMap) {
-        for (int rowValue = 0; rowValue < gameMap.getWidth(); rowValue++) {
+        for (int i = 0; i < gameMap.getWidth(); i++) {
             StringBuilder line = new StringBuilder();
-            for (int columnValue = 0; columnValue < gameMap.getHeight(); columnValue++) {
-                Coordinates gameMapPosition = new Coordinates(rowValue, columnValue);
+            for (int j = 0; j < gameMap.getHeight(); j++) {
+                Coordinates gameMapPosition = new Coordinates(j, j);
                 Entity entity = gameMap.getEntity(gameMapPosition);
                 if (gameMap.isCoordinateEmpty(gameMapPosition)) {
                     line.append(EMPTY_SPACE_EMOJI);
