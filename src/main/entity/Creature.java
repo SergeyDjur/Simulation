@@ -4,7 +4,6 @@ import main.utils.BfsPathFinder;
 import main.Coordinates;
 import main.gamemap.GameMap;
 import main.utils.EntitySettings;
-import main.utils.GameMapUtils;
 
 import java.util.List;
 
@@ -36,7 +35,8 @@ public abstract class Creature extends Entity {
                 interact(gameMap, this.coordinates, nextPosition);
             }
             if (gameMap.isCoordinateEmpty(nextPosition)) {
-                GameMapUtils.makeMove(gameMap, this.coordinates, nextPosition, this);
+                gameMap.removeEntity(coordinates);
+                gameMap.addEntity(nextPosition, this);
                 this.coordinates = nextPosition;
             }
         }
