@@ -54,7 +54,7 @@ public final class GameMapUtils {
         return restEntity <= minAmountEntity;
     }
 
-    public static int calculateMaxAmountEntity(GameMap gameMap, double density) {
+    public static int calculateMaxEntityNumber(GameMap gameMap, double density) {
         return (int) (gameMap.getWidth() * gameMap.getHeight() * density);
     }
 
