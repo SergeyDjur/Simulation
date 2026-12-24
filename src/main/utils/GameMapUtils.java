@@ -29,12 +29,6 @@ public final class GameMapUtils {
     }
 
 
-    public static void makeMove(GameMap gameMap, Coordinates currentPosition, Coordinates nextPosition, Entity entity) {
-        gameMap.removeEntity(currentPosition);
-        gameMap.addEntity(nextPosition, entity);
-
-    }
-
     public static int countEntities(GameMap gameMap, Class<? extends Entity> targetType) {
         Map<Coordinates, Entity> entities = gameMap.getEntities();
         int rest = 0;
@@ -46,12 +40,6 @@ public final class GameMapUtils {
         }
         return rest;
 
-    }
-
-    public static boolean isLessMinAmountEntity(GameMap gameMap, Class<? extends Entity> entity, int minAmountEntity) {
-
-        int restEntity = countEntities(gameMap, entity);
-        return restEntity <= minAmountEntity;
     }
 
     public static int calculateMaxEntityNumber(GameMap gameMap, double density) {
