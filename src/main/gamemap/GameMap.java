@@ -19,6 +19,8 @@ public class GameMap {
     }
 
     public void addEntity(Coordinates coordinates, Entity entity) {
+        Objects.requireNonNull(entity, "entity must not be null");
+        Objects.requireNonNull(coordinates, "coordinates must not be null");
         validate(coordinates);
         if (isCoordinateEmpty(coordinates)) {
             entities.put(coordinates, entity);
@@ -27,17 +29,20 @@ public class GameMap {
     }
 
     public boolean isCoordinateEmpty(Coordinates coordinates) {
+        Objects.requireNonNull(coordinates, "coordinates must not be null");
         validate(coordinates);
         return !entities.containsKey(coordinates);
     }
 
-    public Optional<Entity>  getEntity(Coordinates coordinates) {
+    public Optional<Entity> getEntity(Coordinates coordinates) {
+        Objects.requireNonNull(coordinates, "coordinates must not be null");
         validate(coordinates);
         Entity entity = entities.get(coordinates);
         return Optional.ofNullable(entity);
     }
 
     public void removeEntity(Coordinates coordinates) {
+        Objects.requireNonNull(coordinates, "coordinates must not be null");
         validate(coordinates);
         entities.remove(coordinates);
     }
@@ -56,6 +61,7 @@ public class GameMap {
     }
 
     private void validate(Coordinates coordinates) {
+        Objects.requireNonNull(coordinates, "coordinates must not be null");
 
         if (coordinates.row() >= 0 && coordinates.row() < this.width && coordinates.column() >= 0 && coordinates.column() < this.height) {
             return;
