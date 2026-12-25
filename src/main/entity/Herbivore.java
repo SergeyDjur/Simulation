@@ -10,16 +10,17 @@ public abstract class Herbivore extends Creature {
         super(coordinates, FOOD, speed);
     }
 
-    @Override
-    protected void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition) {
 
+    @Override
+    protected void interact(GameMap gameMap, Coordinates targetPosition) {
         Entity target = gameMap.getEntity(targetPosition);
 
-        if (food.isInstance(target)) {
+        if (isTarget(target)) {
             gameMap.removeEntity(targetPosition);
             increaseHP();
         }
 
     }
+
 
 }
