@@ -3,8 +3,6 @@ package main.entity;
 import main.Coordinates;
 import main.gamemap.GameMap;
 
-import java.util.Optional;
-
 public abstract class Herbivore extends Creature {
     protected static final Class<? extends Entity> FOOD = Grass.class;
 
