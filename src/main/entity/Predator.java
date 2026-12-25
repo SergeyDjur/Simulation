@@ -12,14 +12,18 @@ public abstract class Predator extends Creature {
         this.powerAttack = powerAttack;
     }
 
+
     @Override
-    protected void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition) {
+    protected void interact(GameMap gameMap, Coordinates targetPosition) {
 
         Entity entity = gameMap.getEntity(targetPosition);
         if (entity instanceof Creature target) {
-            if (food.isInstance(target)) {
+
+            if (isTarget(target)) {
                 target.takeDamage(powerAttack);
             }
         }
     }
+
+
 }
