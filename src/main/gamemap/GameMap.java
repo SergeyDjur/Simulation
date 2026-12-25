@@ -31,9 +31,10 @@ public class GameMap {
         return !entities.containsKey(coordinates);
     }
 
-    public Entity getEntity(Coordinates coordinates) {
+    public Optional<Entity>  getEntity(Coordinates coordinates) {
         validate(coordinates);
-        return entities.get(coordinates);
+        Entity entity = entities.get(coordinates);
+        return Optional.ofNullable(entity);
     }
 
     public void removeEntity(Coordinates coordinates) {
