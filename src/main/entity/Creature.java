@@ -5,7 +5,6 @@ import main.Coordinates;
 import main.gamemap.GameMap;
 
 import java.util.List;
-import java.util.Optional;
 
 public abstract class Creature extends Entity {
     private Coordinates coordinates;
