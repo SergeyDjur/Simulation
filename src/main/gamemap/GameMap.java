@@ -44,7 +44,10 @@ public class GameMap {
     public void removeEntity(Coordinates coordinates) {
         Objects.requireNonNull(coordinates, "coordinates must not be null");
         validate(coordinates);
-        entities.remove(coordinates);
+        Entity removed = entities.remove(coordinates);
+        if (removed == null) {
+            throw new IllegalStateException("no entity found at coordinates" + coordinates);
+        }
     }
 
     public Map<Coordinates, Entity> getEntities() {
