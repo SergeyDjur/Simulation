@@ -5,6 +5,7 @@ import main.Coordinates;
 import main.gamemap.GameMap;
 
 import java.util.List;
+import java.util.Optional;
 
 public abstract class Creature extends Entity {
     private Coordinates coordinates;
@@ -30,17 +31,28 @@ public abstract class Creature extends Entity {
 
         for (int i = 0; i < stepCount; i++) {
             Coordinates nextPosition = path.get(i);
+
+
             if (!gameMap.isCoordinateEmpty(nextPosition)) {
-                interact(gameMap, this.coordinates, nextPosition);
+                interact(gameMap, nextPosition);
+
             }
+
+
             if (gameMap.isCoordinateEmpty(nextPosition)) {
                 gameMap.removeEntity(coordinates);
                 gameMap.addEntity(nextPosition, this);
                 this.coordinates = nextPosition;
             }
+
         }
 
     }
+
+    protected boolean isTarget(Entity target) {
+        return food.isInstance(target);
+    }
+
 
     public Coordinates getCoordinates() {
         return coordinates;
@@ -62,6 +74,8 @@ public abstract class Creature extends Entity {
         this.health++;
     }
 
-    protected abstract void interact(GameMap gameMap, Coordinates currentPosition, Coordinates targetPosition);
+
+    protected abstract void interact(GameMap gameMap, Coordinates targetPosition);
+
 
 }
